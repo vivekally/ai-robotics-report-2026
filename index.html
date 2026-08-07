@@ -1,0 +1,1562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Two Robot Industries — August 2026</title>
+<meta name="description" content="A physical AI field briefing, August 2026: the robot industry that makes money and the one that raises it. 11 stack layers, 20 company profiles graded against a stated evidence bar, six fault lines, the funding ledger, and the fortnight the US closed its market to Chinese robots.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#x1F916;</text></svg>">
+<style>
+  :root {
+    --bg: #f4f4f2;
+    --surface: #fcfcfa;
+    --surface-2: #eeeeea;
+    --ink: #16191c;
+    --ink-2: #4b5157;
+    --muted: #7a8189;
+    --line: #dcdcd6;
+    --line-soft: #e8e8e2;
+    --accent: #1a5c96;
+    --accent-soft: rgba(26,92,150,0.10);
+    --wash: #e8e9e5;
+    --c-us: #1a5c96;
+    --c-china: #b03a2e;
+    --c-eu: #6b4c9a;
+    --c-ship: #1c7c4a;
+    --c-pilot: #1a5c96;
+    --c-demo: #b07d10;
+    --c-announce: #8a9099;
+    --hatch: rgba(122,129,137,0.35);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #101214;
+      --surface: #191c1f;
+      --surface-2: #1f2327;
+      --ink: #f0f1ee;
+      --ink-2: #b6bcc1;
+      --muted: #868d94;
+      --line: #2b2f33;
+      --line-soft: #23272a;
+      --accent: #6aa9df;
+      --accent-soft: rgba(106,169,223,0.14);
+      --wash: #1c1f22;
+      --c-us: #6aa9df;
+      --c-china: #e07463;
+      --c-eu: #a98ada;
+      --c-ship: #43b878;
+      --c-pilot: #6aa9df;
+      --c-demo: #d7a13a;
+      --c-announce: #868d94;
+      --hatch: rgba(134,141,148,0.4);
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f4f4f2; --surface: #fcfcfa; --surface-2: #eeeeea; --ink: #16191c; --ink-2: #4b5157;
+    --muted: #7a8189; --line: #dcdcd6; --line-soft: #e8e8e2; --accent: #1a5c96;
+    --accent-soft: rgba(26,92,150,0.10); --wash: #e8e9e5;
+    --c-us: #1a5c96; --c-china: #b03a2e; --c-eu: #6b4c9a; --c-ship: #1c7c4a;
+    --c-pilot: #1a5c96; --c-demo: #b07d10; --c-announce: #8a9099; --hatch: rgba(122,129,137,0.35);
+  }
+  :root[data-theme="dark"] {
+    --bg: #101214; --surface: #191c1f; --surface-2: #1f2327; --ink: #f0f1ee; --ink-2: #b6bcc1;
+    --muted: #868d94; --line: #2b2f33; --line-soft: #23272a; --accent: #6aa9df;
+    --accent-soft: rgba(106,169,223,0.14); --wash: #1c1f22;
+    --c-us: #6aa9df; --c-china: #e07463; --c-eu: #a98ada; --c-ship: #43b878;
+    --c-pilot: #6aa9df; --c-demo: #d7a13a; --c-announce: #868d94; --hatch: rgba(134,141,148,0.4);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; animation: none !important; }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Charter", "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+    font-size: 17px;
+    line-height: 1.62;
+    -webkit-font-smoothing: antialiased;
+  }
+  .shell { max-width: 940px; margin: 0 auto; padding: 0 24px; }
+  .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .mono, .bar-val, .fig-note, .tl-month, .stat b, .grade, .lede-num {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: var(--accent); }
+
+  /* ---------- Suite bar ---------- */
+  .suitebar {
+    display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 24px;
+    background: var(--wash); border-bottom: 1px solid var(--line);
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+    overflow-x: auto; scrollbar-width: none;
+  }
+  .suitebar::-webkit-scrollbar { display: none; }
+  .suitebar a { text-decoration: none; }
+  .sb-brand { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .sb-date { color: var(--muted); white-space: nowrap; }
+  .sb-tabs { display: flex; gap: 12px; margin-left: auto; }
+  .sb-tab { color: var(--muted); white-space: nowrap; }
+  .sb-tab:hover { color: var(--ink); }
+  .sb-tab.active { color: var(--accent); font-weight: 600; }
+  @media (max-width: 640px) { .suitebar { padding: 0 16px; } .sb-date { display: none; } }
+
+  /* ---------- Masthead ---------- */
+  .masthead { background: var(--surface); border-bottom: 1px solid var(--line); padding: 30px 0 0; }
+  .mast-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .eyebrow {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: 0.11em; text-transform: uppercase;
+    color: var(--muted); margin: 0 0 14px;
+  }
+  .themebtn {
+    display: inline-flex; align-items: center; gap: 7px; flex: none;
+    background: var(--surface-2); color: var(--ink-2); border: 1px solid var(--line);
+    border-radius: 999px; padding: 5px 13px; cursor: pointer;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase;
+  }
+  .themebtn:hover { border-color: var(--accent); color: var(--accent); }
+  h1 {
+    font-size: clamp(34px, 6.2vw, 56px); line-height: 1.04; letter-spacing: -0.022em;
+    margin: 0 0 18px; font-weight: 600;
+  }
+  h1 em { font-style: italic; color: var(--accent); }
+  .dek { font-size: clamp(17px, 2.3vw, 20px); color: var(--ink-2); margin: 0 0 26px; max-width: 44em; }
+  .ticker {
+    display: flex; flex-wrap: wrap; gap: 10px 26px; padding: 16px 0 22px;
+    border-top: 1px solid var(--line-soft);
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px; color: var(--muted); letter-spacing: 0.01em;
+  }
+  .ticker b { color: var(--ink); font-weight: 600; }
+  .campband { display: flex; height: 4px; }
+  .campband span { flex: 1; }
+
+  /* ---------- Tabs ---------- */
+  .tabs { position: sticky; top: 0; z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .tabs-in { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+  .tabs-in::-webkit-scrollbar { display: none; }
+  .tabs a {
+    flex: none; padding: 13px 13px 11px; text-decoration: none; color: var(--muted);
+    border-bottom: 2px solid transparent; white-space: nowrap;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 13.5px;
+  }
+  .tabs a:hover { color: var(--ink); }
+  .tabs a[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+  /* ---------- Sections ---------- */
+  main { padding: 34px 24px 80px; }
+  section { display: none; }
+  section.active { display: block; }
+  .sec-eyebrow {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 11px; letter-spacing: 0.13em; color: var(--accent); margin: 0 0 6px;
+  }
+  h2 { font-size: clamp(25px, 4vw, 34px); line-height: 1.16; letter-spacing: -0.015em; margin: 0 0 8px; font-weight: 600; }
+  h3 { font-size: 20px; margin: 40px 0 12px; letter-spacing: -0.01em; font-weight: 600; }
+  h4 { font-size: 16.5px; margin: 22px 0 6px; font-weight: 600; }
+  .sec-dek { color: var(--ink-2); font-size: 18px; margin: 0 0 28px; max-width: 44em; }
+  p { margin: 0 0 15px; }
+  ul, ol { margin: 0 0 15px; padding-left: 22px; }
+  li { margin-bottom: 7px; }
+
+  /* ---------- Cards, callouts ---------- */
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 9px;
+    padding: 18px 20px; margin-bottom: 14px;
+  }
+  .callout {
+    border-left: 3px solid var(--accent); background: var(--accent-soft);
+    padding: 14px 18px; border-radius: 0 7px 7px 0; margin: 22px 0;
+  }
+  .callout p:last-child { margin-bottom: 0; }
+  .finding { display: grid; grid-template-columns: 42px 1fr; gap: 16px; margin-bottom: 26px; }
+  .finding .lede-num { font-size: 26px; color: var(--accent); line-height: 1.1; opacity: 0.75; }
+  .finding h4 { margin-top: 0; font-size: 19px; }
+  .finding p:last-child { margin-bottom: 0; }
+
+  /* ---------- Figures / charts ---------- */
+  figure { margin: 30px 0; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: 9px; }
+  .fig-title { font-size: 15.5px; font-weight: 600; margin: 0 0 4px; }
+  .fig-sub { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; }
+  .fig-note { font-size: 11.5px; color: var(--muted); margin: 14px 0 0; line-height: 1.5; }
+  figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .scroll-x { overflow-x: auto; }
+
+  .bars { display: grid; gap: 9px; }
+  .bar-row { display: grid; grid-template-columns: 175px 1fr; gap: 12px; align-items: center; }
+  .bar-label { font-size: 13px; color: var(--ink); line-height: 1.28; }
+  .bar-label .sub { display: block; font-size: 10.5px; color: var(--muted); font-family: ui-monospace, Menlo, monospace; letter-spacing: 0.03em; }
+  .bar-track { display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .bar-fill { height: 17px; border-radius: 0 3px 3px 0; flex: none; min-width: 3px; }
+  .bar-fill.hatch {
+    background-image: repeating-linear-gradient(45deg, var(--hatch) 0 4px, transparent 4px 8px);
+    border: 1px dashed var(--muted);
+  }
+  .bar-val { font-size: 11.5px; color: var(--ink-2); white-space: nowrap; }
+  @media (max-width: 700px) {
+    .bar-row { grid-template-columns: 1fr; gap: 4px; }
+    .bar-label { font-size: 12.5px; }
+    .bar-label .sub { display: inline; margin-left: 6px; }
+    .bar-val { white-space: normal; }
+    .bar-track { flex-wrap: wrap; }
+    .bars { gap: 15px; }
+  }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px;
+    font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+
+  /* ---------- Timeline ---------- */
+  .tl { border-left: 2px solid var(--line); padding-left: 18px; margin: 22px 0; }
+  .tl-group { margin-bottom: 20px; }
+  .tl-month { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 8px; }
+  .tl-ev { position: relative; margin-bottom: 9px; font-size: 14.5px; color: var(--ink-2); }
+  .tl-ev::before {
+    content: ""; position: absolute; left: -25px; top: 8px; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--muted); border: 2px solid var(--bg);
+  }
+  .tl-ev.us::before { background: var(--c-us); }
+  .tl-ev.cn::before { background: var(--c-china); }
+  .tl-ev.eu::before { background: var(--c-eu); }
+  .tl-ev b { color: var(--ink); }
+
+  /* ---------- Tables ---------- */
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin: 18px 0; }
+  th, td { text-align: left; padding: 9px 11px; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+  th {
+    font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); font-weight: 500;
+  }
+  td.num { font-family: ui-monospace, Menlo, monospace; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tbody tr:hover { background: var(--surface); }
+
+  .grade {
+    display: inline-block; font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 3px; white-space: nowrap; font-weight: 600;
+  }
+  .grade.shipped { background: var(--c-ship); color: #fff; }
+  .grade.piloted { background: var(--c-pilot); color: #fff; }
+  .grade.demonstrated { background: var(--c-demo); color: #fff; }
+  .grade.announced { background: var(--c-announce); color: #fff; }
+
+  /* ---------- Layer stack ---------- */
+  .layer {
+    display: grid; grid-template-columns: 46px 1fr; gap: 16px;
+    padding: 15px 0; border-bottom: 1px solid var(--line-soft);
+  }
+  .layer:last-child { border-bottom: none; }
+  .layer-n {
+    font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--accent);
+    padding-top: 2px; letter-spacing: 0.04em;
+  }
+  .layer h4 { margin: 0 0 4px; }
+  .layer p { margin: 0 0 8px; font-size: 15px; }
+  .layer .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .chip {
+    font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; color: var(--ink-2);
+    background: var(--surface-2); border: 1px solid var(--line); border-radius: 3px; padding: 2px 7px;
+  }
+  .bottleneck { font-size: 13.5px; color: var(--ink-2); border-left: 2px solid var(--c-demo); padding-left: 11px; margin-top: 10px; }
+  .bottleneck b { color: var(--c-demo); font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; display: block; }
+
+  /* ---------- Fault line spectrums ---------- */
+  .spectrum { margin: 26px 0 34px; }
+  .spec-q { font-size: 16.5px; font-weight: 600; margin: 0 0 4px; }
+  .spec-note { font-size: 14px; color: var(--ink-2); margin: 0 0 18px; }
+  .spec-wrap { overflow-x: auto; scrollbar-width: none; }
+  .spec-wrap::-webkit-scrollbar { display: none; }
+  .spec-rail {
+    position: relative; height: 3px; background: var(--line); border-radius: 2px;
+    margin: 76px 74px 52px; min-width: 430px;
+  }
+  .spec-rail .poles {
+    position: absolute; top: -60px; left: -62px; right: -62px; display: flex; justify-content: space-between;
+    font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .dot {
+    position: absolute; top: -5px; width: 13px; height: 13px; border-radius: 50%;
+    background: var(--accent); border: 2px solid var(--surface); transform: translateX(-50%); cursor: help;
+  }
+  .dot.cn { background: var(--c-china); }
+  .dot.eu { background: var(--c-eu); }
+  .dotlabel {
+    position: absolute; transform: translateX(-50%); font-size: 11px; color: var(--ink-2);
+    white-space: nowrap; font-family: ui-monospace, Menlo, monospace;
+  }
+  .dotlabel.up { top: -26px; }
+  .dotlabel.down { top: 16px; }
+
+  /* ---------- Jargon tooltips ---------- */
+  dfn.term {
+    font-style: normal; border-bottom: 1px dotted var(--muted); cursor: help; position: relative;
+  }
+  dfn.term:hover, dfn.term:focus-visible { border-bottom-color: var(--accent); color: var(--accent); }
+  dfn.term::after {
+    content: attr(data-def); position: absolute; left: 0; top: calc(100% + 7px); z-index: 40;
+    width: max-content; max-width: 300px; background: var(--ink); color: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12.5px; line-height: 1.45; padding: 8px 11px; border-radius: 6px;
+    opacity: 0; pointer-events: none; transform: translateY(-3px); transition: opacity .13s, transform .13s;
+  }
+  dfn.term:hover::after, dfn.term:focus-visible::after { opacity: 1; transform: translateY(0); }
+  @media (max-width: 560px) { dfn.term::after { max-width: 220px; } }
+
+  /* ---------- Atlas cards ---------- */
+  .group-h {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
+    margin: 38px 0 14px; padding-bottom: 7px; border-bottom: 1px solid var(--line);
+  }
+  .group-h h3 { margin: 0; }
+  .group-h .meta { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px;
+    letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); text-align: right; }
+  .co { background: var(--surface); border: 1px solid var(--line); border-radius: 9px; padding: 17px 19px; margin-bottom: 12px; }
+  .co-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .co-name { font-size: 18px; font-weight: 600; margin: 0; }
+  .co-meta { font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; color: var(--muted); letter-spacing: 0.04em; }
+  .co-stats { display: flex; flex-wrap: wrap; gap: 6px 20px; margin: 10px 0 11px;
+    font-family: ui-monospace, Menlo, monospace; font-size: 11.5px; color: var(--muted); }
+  .co-stats b { color: var(--ink); font-weight: 600; }
+  .co-note { font-size: 14.5px; color: var(--ink-2); margin: 0; }
+  .co-src {
+    margin-top: 10px; font-family: ui-monospace, Menlo, monospace; font-size: 10.5px;
+    display: flex; flex-wrap: wrap; gap: 4px 12px;
+  }
+  .co-src a { color: var(--muted); text-decoration: none; word-break: break-all; }
+  .co-src a:hover { color: var(--accent); text-decoration: underline; }
+
+  /* ---------- Ledger controls ---------- */
+  .ledger-ctl { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 4px; }
+  .ledger-ctl button {
+    font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.06em;
+    text-transform: uppercase; padding: 5px 11px; border-radius: 999px; cursor: pointer;
+    background: var(--surface); border: 1px solid var(--line); color: var(--ink-2);
+  }
+  .ledger-ctl button:hover { border-color: var(--accent); color: var(--accent); }
+  .ledger-ctl button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+
+  footer {
+    border-top: 1px solid var(--line); background: var(--surface); padding: 26px 24px 40px;
+    font-family: ui-monospace, Menlo, monospace; font-size: 10.5px; letter-spacing: 0.05em;
+    color: var(--muted); text-transform: uppercase; line-height: 2;
+  }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<div class="suitebar">
+  <a class="sb-brand" href="https://vivekally.github.io/">AI Intelligence &middot; 2026</a>
+  <span class="sb-date">Refreshed Aug 7</span>
+  <div class="sb-tabs">
+    <a class="sb-tab" href="https://vivekally.github.io/ai-stack-report/">01 Stack Landscape</a>
+    <a class="sb-tab" href="https://vivekally.github.io/ai-labs-briefing-2026/">02 Labs Briefing</a>
+    <a class="sb-tab" href="https://vivekally.github.io/ai-frontier-tracker-2026/">03 Frontier Board</a>
+    <a class="sb-tab active" href="https://vivekally.github.io/ai-robotics-report-2026/">04 Robotics</a>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="shell">
+    <div class="mast-top">
+      <p class="eyebrow">Field briefing &middot; Physical AI &middot; 7 August 2026 &middot; tier-1 sourced edition</p>
+      <button class="themebtn" id="themeToggle" type="button" aria-label="Toggle color theme">
+        <span class="glyph" aria-hidden="true">&#9689;</span><span id="themeLabel">Theme</span>
+      </button>
+    </div>
+    <h1>Two robot industries,<br><em>and a wall going up between them</em></h1>
+    <p class="dek">One robot industry earns billions and is almost entirely teleoperated. The other has
+    raised more capital in eight months than the first earns in a year, and mostly cannot say how many
+    units it has in the field. In the last fortnight the United States closed its market to Chinese
+    robots and China's largest robot maker went public. This is what physical AI actually shipped.</p>
+    <div class="ticker">
+      <span><b>$18.8B</b> into robotics startups in 2026 so far, vs <b>$15B</b> in all of 2025</span>
+      <span><b>$2.89B</b> Intuitive Surgical's Q2 revenue &mdash; 100% teleoperated</span>
+      <span><b>5,168</b> humanoids shipped by AgiBot in 2025</span>
+      <span><b>0</b> Western humanoid makers disclose unit shipments</span>
+      <span><b>90%</b> of magnet refining sits in China</span>
+    </div>
+  </div>
+  <div class="campband" aria-hidden="true">
+    <span style="background:var(--c-us)"></span>
+    <span style="background:var(--c-china)"></span>
+    <span style="background:var(--c-eu)"></span>
+    <span style="background:var(--c-ship)"></span>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Report sections">
+  <div class="tabs-in shell" role="tablist">
+    <a role="tab" id="tab-summary" href="#summary" aria-selected="true">§1 Summary</a>
+    <a role="tab" id="tab-stack" href="#stack" aria-selected="false">§2 The stack</a>
+    <a role="tab" id="tab-atlas" href="#atlas" aria-selected="false">§3 Atlas</a>
+    <a role="tab" id="tab-faultlines" href="#faultlines" aria-selected="false">§4 Fault lines</a>
+    <a role="tab" id="tab-ledger" href="#ledger" aria-selected="false">§5 Reality ledger</a>
+    <a role="tab" id="tab-money" href="#money" aria-selected="false">§6 The money</a>
+    <a role="tab" id="tab-method" href="#method" aria-selected="false">§7 Method &amp; sources</a>
+  </div>
+</nav>
+
+<main class="shell">
+
+<!-- ============ §1 SUMMARY ============ -->
+<section id="summary" role="tabpanel" aria-labelledby="tab-summary" class="active">
+  <p class="sec-eyebrow">§1</p>
+  <h2>Executive summary</h2>
+  <p class="sec-dek">Five findings from a fortnight that rearranged the sector.</p>
+
+  <div class="finding">
+    <div class="lede-num">01</div>
+    <div>
+      <h4>The profitable robot industry is teleoperated, and nobody calls it robotics</h4>
+      <p>Intuitive Surgical booked <b>$2.89B in the second quarter of 2026</b>, up 19%, and placed 468
+      da Vinci systems in three months. Symbotic carries roughly <b>$22.7B of backlog</b>. Amazon runs
+      <b>a million robots</b> and says 75% of its deliveries are robot-assisted. None of this is
+      autonomous in the sense the humanoid sector means: a surgeon drives every da Vinci motion. The
+      machines that make money are purpose-built, work inside structured environments, and keep a human
+      in the loop. The machines attracting capital are general-purpose, work in unstructured
+      environments, and promise to remove the human.</p>
+    </div>
+  </div>
+
+  <div class="finding">
+    <div class="lede-num">02</div>
+    <div>
+      <h4>Almost nobody in the West will tell you how many robots they have in the field</h4>
+      <p>Figure is valued at <b>$39B</b> and discloses no unit count. Apptronik raised at more than $5B
+      and its GXO engagement is still, in the company's own framing, a laboratory evaluation. Tesla
+      targets 50,000 to 100,000 Optimus units in 2026 and Musk conceded in January that
+      <b>no Optimus robots are doing useful work at Tesla</b>. The exception proves the rule: Agility
+      Robotics, the lowest-valued of the leading Western humanoid companies at about $2.5B, discloses
+      nine customer sites, four named customers and more than 65,000 operating hours &mdash; because it
+      is going public and has to.</p>
+    </div>
+  </div>
+
+  <div class="finding">
+    <div class="lede-num">03</div>
+    <div>
+      <h4>China ships; the West raises</h4>
+      <p>AgiBot shipped an estimated <b>5,168 humanoids in 2025</b>, more than any company in the world.
+      Unitree was second and UBTech third; Chinese firms dominated global humanoid shipments outright.
+      UBTech booked <b>13,361 orders</b> for a consumer humanoid in under a month. Meanwhile China's
+      industrial base already runs <b>more than 2 million</b> operational robots, 54% of global
+      installations, and for the first time Chinese manufacturers outsold foreign suppliers at home.
+      No Western humanoid company publishes a comparable shipment figure.</p>
+    </div>
+  </div>
+
+  <div class="finding">
+    <div class="lede-num">04</div>
+    <div>
+      <h4>The United States closed its market nine days before China's champion went public</h4>
+      <p>On <b>28 July 2026</b> the FCC added foreign-produced advanced robotic devices &mdash; humanoids
+      and quadrupeds &mdash; to its Covered List, barring new imports on cybersecurity grounds, citing a
+      critical vulnerability in Unitree hardware. On <b>30 July</b> Beijing threatened countermeasures.
+      On <b>6 August</b> Unitree priced its Shanghai IPO at about <b>$9.04B</b>, raising roughly $904M.
+      Unitree earned 13.3% of its 2025 revenue in the market that just shut. And NVIDIA had picked
+      Unitree, weeks earlier, to build the reference humanoid for its own robotics platform.</p>
+    </div>
+  </div>
+
+  <div class="finding">
+    <div class="lede-num">05</div>
+    <div>
+      <h4>The binding constraint is a supply chain the West does not control</h4>
+      <p>High-torque actuators need <dfn class="term" tabindex="0" data-def="Neodymium-iron-boron. The permanent magnet material that gives robot joints their power density. There is no drop-in substitute at the same performance.">NdFeB</dfn>
+      rare-earth magnets for power density. China controls roughly <b>69% of rare-earth mining and 90%
+      of magnet processing and refining</b>. Gearboxes are 30 to 50% of actuator cost. McKinsey's read is
+      that aggregate gearbox capacity is adequate but the robotics-grade subset &mdash; compact,
+      high-durability, low-clearance &mdash; is what has to be qualified and ramped. Musk has already said
+      rare-earth export controls hit Optimus. A tariff wall against Chinese robots does not remove the
+      dependence on Chinese inputs to build the alternatives.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><b>How to read this report.</b> Section 5 grades every deployment claim against five stated tests
+    and sorts the sector into <span class="grade shipped">Shipped</span>
+    <span class="grade piloted">Piloted</span> <span class="grade demonstrated">Demonstrated</span>
+    <span class="grade announced">Announced</span>. The rubric is printed in full so you can disagree
+    with a placement rather than the whole table. Where sources conflict, section 7 records the conflict
+    and the number chosen.</p>
+  </div>
+
+  <figure>
+    <p class="fig-title">Eleven months, two industries</p>
+    <p class="fig-sub">Capital events and evidence events, September 2025 to August 2026.</p>
+    <div class="tl">
+      <div class="tl-group">
+        <p class="tl-month">Sep &ndash; Dec 2025</p>
+        <div class="tl-ev us"><b>Figure AI</b> closes a Series C of more than $1B at a <b>$39B</b> valuation.</div>
+        <div class="tl-ev us"><b>Physical Intelligence</b> raises $600M at $5.6B, led by Alphabet's CapitalG.</div>
+        <div class="tl-ev us"><b>1X</b> signs a deal to send its home humanoid into factories and warehouses.</div>
+      </div>
+      <div class="tl-group">
+        <p class="tl-month">Jan 2026</p>
+        <div class="tl-ev us"><b>Skild AI</b> raises $1.4B at more than $14B &mdash; roughly 3x in seven months.</div>
+        <div class="tl-ev us"><b>Musk concedes</b> no Optimus robots are doing useful work at Tesla; Model S/X lines converted to Optimus.</div>
+        <div class="tl-ev"><b>Boston Dynamics and Google DeepMind</b> reunite on Atlas; Hyundai commits to tens of thousands of robots.</div>
+        <div class="tl-ev cn"><b>Bloomberg</b>: Chinese firms dominated global humanoid shipments in 2025; AgiBot first at ~5,168 units.</div>
+      </div>
+      <div class="tl-group">
+        <p class="tl-month">Feb &ndash; Apr 2026</p>
+        <div class="tl-ev us"><b>Amazon halts Blue Jay</b> less than six months after launch.</div>
+        <div class="tl-ev us"><b>Apptronik</b> adds $520M, taking its Series A to $935M at more than $5B.</div>
+        <div class="tl-ev cn"><b>AgiBot</b> rolls out its 10,000th humanoid.</div>
+        <div class="tl-ev cn"><b>TrendForce</b>: Chinese humanoid output to rise 94% in 2026; Unitree and AgiBot ~80% of shipments.</div>
+      </div>
+      <div class="tl-group">
+        <p class="tl-month">Jun &ndash; Jul 2026</p>
+        <div class="tl-ev eu"><b>NEURA Robotics</b> raises up to $1.4B at ~$7B &mdash; Europe's largest physical-AI round.</div>
+        <div class="tl-ev us"><b>Agility Robotics</b> announces a SPAC at ~$2.5B, disclosing nine sites and 65,000 operating hours.</div>
+        <div class="tl-ev cn"><b>NVIDIA picks Unitree</b> to build its Isaac GR00T reference humanoid.</div>
+        <div class="tl-ev cn"><b>UBTech</b> books 13,361 orders for the U1 consumer humanoid in under a month.</div>
+        <div class="tl-ev us"><b>28 July: the FCC bars new foreign humanoids and quadrupeds</b> from the US, citing a Unitree vulnerability.</div>
+        <div class="tl-ev cn"><b>30 July:</b> Beijing calls the ban a severe damage to trade stability and threatens countermeasures.</div>
+      </div>
+      <div class="tl-group">
+        <p class="tl-month">Aug 2026</p>
+        <div class="tl-ev cn"><b>6 August: Unitree prices its Shanghai STAR Market IPO</b> at ~$9.04B, raising ~$904M &mdash; China's first embodied-AI listing.</div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--c-us)"></i> United States</span>
+      <span><i style="background:var(--c-china)"></i> China</span>
+      <span><i style="background:var(--c-eu)"></i> Europe</span>
+    </div>
+    <p class="fig-note">Sources: Bloomberg, CNBC, TechCrunch, SCMP, The Robot Report, Electrek, TrendForce, FCC. Full list in §7.</p>
+  </figure>
+</section>
+
+<!-- ============ §2 THE STACK ============ -->
+<section id="stack" role="tabpanel" aria-labelledby="tab-stack">
+  <p class="sec-eyebrow">§2</p>
+  <h2>The stack: rare earth to deployment</h2>
+  <p class="sec-dek">Eleven layers. The interesting thing about a robot is that unlike a language model,
+  most of its cost and nearly all of its risk sit below the software.</p>
+
+  <div class="card">
+    <div class="layer">
+      <div class="layer-n">01</div>
+      <div>
+        <h4>Rare earths and magnets</h4>
+        <p>Permanent magnets are what make a joint strong for its weight. Every high-torque actuator in
+        a humanoid depends on <dfn class="term" tabindex="0" data-def="Neodymium-iron-boron. The permanent magnet material that gives robot joints their power density. There is no drop-in substitute at the same performance.">NdFeB</dfn>
+        magnets, and there is no substitute at the same power density.</p>
+        <div class="chips"><span class="chip">MP Materials</span><span class="chip">Lynas</span><span class="chip">JL MAG</span><span class="chip">Shenghe</span><span class="chip">Neo Performance</span></div>
+        <div class="bottleneck"><b>Bottleneck</b>China controls roughly 69% of rare-earth mining and 90% of
+        magnet processing and refining. Export licensing changes in 2025 already delayed Optimus, by Musk's
+        own account. This is the deepest dependency in the stack and the slowest to unwind.</div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-n">02</div>
+      <div>
+        <h4>Actuators and drivetrain</h4>
+        <p>The muscles.
+        <dfn class="term" tabindex="0" data-def="A compact, high-ratio gearbox that uses a flexible metal cup deforming inside a rigid ring. Dominant in robot joints because it packs a large gear reduction into very little space with almost no backlash.">Harmonic (strain-wave) drives</dfn>
+        dominate humanoid joints; planetary roller screws and frameless motors fill out the rest. Gearboxes
+        alone are 30 to 50% of actuator cost.</p>
+        <div class="chips"><span class="chip">Harmonic Drive Systems</span><span class="chip">Leaderdrive</span><span class="chip">THK</span><span class="chip">Nabtesco</span><span class="chip">Sanhua</span></div>
+        <div class="bottleneck"><b>Bottleneck</b>Not raw capacity. McKinsey's read is that global gearbox
+        supply is adequate in aggregate, but humanoids need compact, high-durability, low-clearance
+        configurations that narrow the effective supplier pool. The constraint is qualifying and ramping
+        the robotics-grade subset, which is a multi-year exercise, not a purchase order.</div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-n">03</div>
+      <div>
+        <h4>Sensing</h4>
+        <p>Force-torque sensing at the joint, depth and vision at the head, encoders everywhere. Tactile
+        skin remains the least mature and the most often faked in demos.</p>
+        <div class="chips"><span class="chip">Sensata</span><span class="chip">ATI</span><span class="chip">Meta (Digit 360)</span><span class="chip">Luxonis</span><span class="chip">Orbbec</span></div>
+        <div class="bottleneck"><b>Bottleneck</b>Amazon's Vulcan was newsworthy in 2025 specifically because
+        it could feel what it was gripping. That this counted as a breakthrough tells you where the layer is.</div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-n">04</div>
+      <div>
+        <h4>Dexterous hands</h4>
+        <p>Broken out from actuators because it gates every manipulation claim in the sector. A five-finger
+        hand packs more actuators, sensors and failure modes into less volume than the rest of the robot combined.</p>
+        <div class="chips"><span class="chip">Shadow Robot</span><span class="chip">Wonik</span><span class="chip">Sharpa</span><span class="chip">Sanctuary AI</span><span class="chip">Tesla (in-house)</span></div>
+        <div class="bottleneck"><b>Bottleneck</b>Durability under load. Hands are the component most likely
+        to be quietly swapped for a gripper between the demo video and the deployment.</div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-n">05</div>
+      <div>
+        <h4>Onboard compute</h4>
+        <p>A robot has a power and thermal budget a data centre does not. NVIDIA's Jetson Thor pairs a
+        Blackwell GPU with 64GB in a 40 to 70 watt envelope.</p>
+        <div class="chips"><span class="chip">NVIDIA Jetson Thor</span><span class="chip">Tesla AI5</span><span class="chip">Qualcomm</span><span class="chip">Horizon Robotics</span><span class="chip">Ambarella</span></div>
+        <div class="bottleneck"><b>Bottleneck</b>Watts, not FLOPS. Every joule spent on inference is a joule
+        not spent on actuation, and battery mass compounds into the whole mechanical design.</div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-n">06</div>
+      <div>
+        <h4>Simulation and world models</h4>
+        <p>Where policies are trained before they touch hardware. NVIDIA's Newton physics engine, built
+        with Google DeepMind and Disney Research and hosted by the Linux Foundation, is the closest thing
+        to a neutral standard the layer has.</p>
+        <div class="chips"><span class="chip">Isaac Sim / Lab</span><span class="chip">Newton</span><span class="chip">MuJoCo</span><span class="chip">Cosmos</span><span class="chip">Genesis</span></div>
+        <div class="bottleneck"><b>Bottleneck</b>The
+        <dfn class="term" tabindex="0" data-def="The gap between a policy that works in simulation and one that works on real hardware, caused by physics the simulator gets slightly wrong — friction, contact, deformation, sensor noise.">sim-to-real gap</dfn>
+        on contact-rich manipulation. Locomotion transfers well; grasping a deformable object does not.</div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-n">07</div>
+      <div>
+        <h4>Data engines</h4>
+        <p>The scarcest input in physical AI. Unlike language, there is no internet-scale corpus of robot
+        actions, so every lab is building a collection apparatus: teleoperation rigs, data gloves,
+        instrumented grippers, egocentric video.</p>
+        <div class="chips"><span class="chip">Teleoperation rigs</span><span class="chip">MANUS gloves</span><span class="chip">UMI grippers</span><span class="chip">Egocentric video</span><span class="chip">Factory telemetry</span></div>
+        <div class="bottleneck"><b>Bottleneck</b>Whoever owns a factory owns a data engine. Hyundai's Robot
+        Metaplant Application Center exists to turn plant operations into Atlas training data &mdash; a
+        structural advantage a startup cannot buy.</div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-n">08</div>
+      <div>
+        <h4>Robot foundation models</h4>
+        <p>The
+        <dfn class="term" tabindex="0" data-def="Vision-Language-Action. A model that takes camera images plus a language instruction and emits motor commands directly, instead of going through hand-written planning and control code.">VLA</dfn>
+        layer, and the only part of the stack where the software industry's economics apply. Gemini Robotics
+        1.5 drives ALOHA, bi-arm Franka and Apptronik's Apollo with no robot-specific post-training and
+        transfers skills between bodies zero-shot.</p>
+        <div class="chips"><span class="chip">π0 / π0.7</span><span class="chip">Skild Brain</span><span class="chip">Gemini Robotics 1.5</span><span class="chip">Isaac GR00T N1.6</span><span class="chip">Helix</span><span class="chip">GO-1</span></div>
+        <div class="bottleneck"><b>Bottleneck</b>Evaluation. There is no
+        <dfn class="term" tabindex="0" data-def="A standard benchmark for language models, used to compare them on a common scale. Robotics has no equivalent, so vendor claims are hard to compare.">MMLU</dfn>
+        for manipulation, so every capability claim is graded by its author on a task of its own choosing.</div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-n">09</div>
+      <div>
+        <h4>Fleet operations, safety and teleoperation infrastructure</h4>
+        <p>The unglamorous layer that decides whether a pilot converts. Remote operations, incident
+        handling, over-the-air policy updates, and the certification paperwork.</p>
+        <div class="chips"><span class="chip">Formant</span><span class="chip">Foxglove</span><span class="chip">InOrbit</span><span class="chip">ISO 10218:2025</span><span class="chip">IEEE humanoid study group</span></div>
+        <div class="bottleneck"><b>Bottleneck</b>The 2025 overhaul of ISO 10218 now lets humanoids fall under
+        the industrial robot safety standard, since the definition admits robots fixed to a mobile platform
+        &mdash; but it explicitly does not govern their mobility hazards. The IEEE's humanoid study group put
+        the gap plainly: a humanoid that loses power falls over, and fixed-base rules never contemplated that.</div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-n">10</div>
+      <div>
+        <h4>Bodies and integrators</h4>
+        <p>The layer that gets the coverage and the valuations. Also the layer with the worst gross margins
+        and the longest qualification cycles.</p>
+        <div class="chips"><span class="chip">Figure</span><span class="chip">Tesla</span><span class="chip">Agility</span><span class="chip">Apptronik</span><span class="chip">1X</span><span class="chip">Unitree</span><span class="chip">AgiBot</span><span class="chip">UBTech</span><span class="chip">Boston Dynamics</span><span class="chip">NEURA</span></div>
+        <div class="bottleneck"><b>Bottleneck</b>Everything below it. A body company inherits the magnet
+        problem, the gearbox qualification problem and the hand durability problem, and is valued as though
+        it had solved them.</div>
+      </div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-n">11</div>
+      <div>
+        <h4>Deployment and robots-as-a-service</h4>
+        <p>Where robots meet a purchase order. This is the layer where the profitable robot industry
+        actually lives, and almost none of it is humanoid.</p>
+        <div class="chips"><span class="chip">Amazon</span><span class="chip">Symbotic</span><span class="chip">Intuitive Surgical</span><span class="chip">GXO</span><span class="chip">Ocado</span><span class="chip">AutoStore</span><span class="chip">Locus</span></div>
+        <div class="bottleneck"><b>Bottleneck</b>Structured environments win. Every profitable deployment in
+        this layer either controls the environment (a warehouse aisle, an operating theatre) or keeps a human
+        driving (a surgeon at a console). Neither is what the humanoid thesis is selling.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Whitespace, by funding tier</h3>
+  <p>Gaps that follow from the bottlenecks above rather than from a market map.</p>
+
+  <div class="scroll-x">
+  <table>
+    <thead>
+      <tr><th>Gap</th><th>Tier</th><th>Evidence of pain</th><th>Incumbent risk</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>Teleoperation operations tooling</b><br><span class="co-meta">scheduling, hand-off, audit, staffing</span></td>
+        <td>Bootstrappable<br><span class="co-meta">&lt;$5M</span></td>
+        <td>1X sells scheduled teleoperator sessions into private homes. Nobody sells the back office for that.</td>
+        <td>Low. Too small and too operational for the model labs to want.</td>
+      </tr>
+      <tr>
+        <td><b>Manipulation evaluation and benchmarking</b></td>
+        <td>Bootstrappable<br><span class="co-meta">&lt;$5M</span></td>
+        <td>No MMLU for manipulation. Every vendor grades its own homework on a task it picked.</td>
+        <td>Medium. A neutral benchmark is valuable exactly because no vendor will fund it.</td>
+      </tr>
+      <tr>
+        <td><b>Tactile skin at production cost</b></td>
+        <td>Venture<br><span class="co-meta">$5&ndash;50M</span></td>
+        <td>Amazon's Vulcan made news for having a sense of touch. In 2025.</td>
+        <td>Medium. Meta is researching it; nobody is manufacturing it at volume.</td>
+      </tr>
+      <tr>
+        <td><b>Dexterous hand supply as a component business</b></td>
+        <td>Venture<br><span class="co-meta">$5&ndash;50M</span></td>
+        <td>Every OEM is building its own hand badly rather than buying a good one.</td>
+        <td>High if the OEMs vertically integrate, which Tesla already has.</td>
+      </tr>
+      <tr>
+        <td><b>Humanoid safety certification and insurance underwriting</b></td>
+        <td>Venture<br><span class="co-meta">$5&ndash;50M</span></td>
+        <td>ISO 10218:2025 admits humanoids but not their mobility hazards. Nobody can price the residual risk.</td>
+        <td>Low. Certification bodies move slowly; underwriters have no loss history.</td>
+      </tr>
+      <tr>
+        <td><b>Non-China NdFeB magnet supply</b></td>
+        <td>Deep-pocketed<br><span class="co-meta">$100M+</span></td>
+        <td>90% of refining in one jurisdiction, which has already used it as leverage against Tesla.</td>
+        <td>High. Capital-intensive, permit-bound, and competing against an incumbent with a decade of cost advantage.</td>
+      </tr>
+      <tr>
+        <td><b>Robotics-grade gearbox qualification capacity outside Asia</b></td>
+        <td>Deep-pocketed<br><span class="co-meta">$100M+</span></td>
+        <td>The constraint McKinsey names: not volume, but the compact high-durability subset humanoids need.</td>
+        <td>High. Harmonic Drive Systems and Nabtesco have decades of qualification data no entrant has.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="fig-note">Tiers follow the convention in the companion Stack Landscape report. Opportunity
+  assessments are editorial judgement, not investment advice.</p>
+</section>
+
+<!-- ============ §3 ATLAS ============ -->
+<section id="atlas" role="tabpanel" aria-labelledby="tab-atlas">
+  <p class="sec-eyebrow">§3</p>
+  <h2>The atlas</h2>
+  <p class="sec-dek">Twenty companies that determine what physical AI does next, grouped by the position
+  they have taken rather than by the market they claim. Every card carries its evidence grade and its sources.</p>
+  <div id="atlas-mount"></div>
+</section>
+
+<!-- ============ §4 FAULT LINES ============ -->
+<section id="faultlines" role="tabpanel" aria-labelledby="tab-faultlines">
+  <p class="sec-eyebrow">§4</p>
+  <h2>Fault lines</h2>
+  <p class="sec-dek">Six questions the sector cannot answer the same way twice, and the money riding on
+  each answer. Placements are editorial judgement from public statements and shipped behaviour.</p>
+
+  <div class="spectrum">
+    <p class="spec-q">1. General-purpose humanoid, or purpose-built body?</p>
+    <p class="spec-note">The humanoid argument is that the world is built for human bodies, so a human-shaped
+    robot needs no environment redesign. The counter-argument is that every profitable robot ever sold has
+    been purpose-built, and that a warehouse is cheaper to redesign than a hand is to build.</p>
+    <div class="spec-wrap"><div class="spec-rail">
+      <div class="poles"><span>Purpose-built</span><span>General-purpose humanoid</span></div>
+      <span class="dot" style="left:4%" tabindex="0" title="Symbotic — case and each handling, fixed infrastructure"></span><span class="dotlabel down" style="left:4%">Symbotic</span>
+      <span class="dot" style="left:14%" tabindex="0" title="Intuitive Surgical — one task, one console, $2.89B a quarter"></span><span class="dotlabel up" style="left:14%">Intuitive</span>
+      <span class="dot" style="left:26%" tabindex="0" title="Amazon — a million purpose-built robots; killed Blue Jay in four months"></span><span class="dotlabel down" style="left:26%">Amazon</span>
+      <span class="dot" style="left:44%" tabindex="0" title="Apptronik — Apollo humanoid, plus Elevate Robotics for non-humanoid form factors"></span><span class="dotlabel up" style="left:44%">Apptronik</span>
+      <span class="dot" style="left:58%" tabindex="0" title="Agility — bipedal but deliberately not anthropomorphic; built for totes"></span><span class="dotlabel down" style="left:58%">Agility</span>
+      <span class="dot cn" style="left:74%" tabindex="0" title="Unitree — humanoid and quadruped, sold broadly"></span><span class="dotlabel up" style="left:74%">Unitree</span>
+      <span class="dot" style="left:88%" tabindex="0" title="Figure — general-purpose humanoid, factory to home"></span><span class="dotlabel down" style="left:88%">Figure</span>
+      <span class="dot" style="left:96%" tabindex="0" title="Tesla — general-purpose humanoid at 10M units a year, eventually"></span><span class="dotlabel up" style="left:96%">Tesla</span>
+    </div></div>
+    <p class="fig-note">Apptronik is the tell: it raised at more than $5B on a humanoid and then launched
+    Elevate Robotics to build non-humanoid robots.</p>
+  </div>
+
+  <div class="spectrum">
+    <p class="spec-q">2. End-to-end VLA, or a modular stack?</p>
+    <p class="spec-note">The received wisdom in 2026 is that the architecture debate is settled and everyone
+    is training a
+    <dfn class="term" tabindex="0" data-def="Vision-Language-Action. A model that takes camera images plus a language instruction and emits motor commands directly, instead of going through hand-written planning and control code.">VLA</dfn>.
+    That is true of the model labs and much less true of anyone with a system in production, where classical
+    planning, force control and safety interlocks still do the load-bearing work.</p>
+    <div class="spec-wrap"><div class="spec-rail">
+      <div class="poles"><span>Modular / classical control</span><span>End-to-end learned</span></div>
+      <span class="dot" style="left:5%" tabindex="0" title="Intuitive — deterministic teleoperation, zero learned autonomy"></span><span class="dotlabel down" style="left:5%">Intuitive</span>
+      <span class="dot" style="left:20%" tabindex="0" title="Symbotic — classical control at scale"></span><span class="dotlabel up" style="left:20%">Symbotic</span>
+      <span class="dot" style="left:38%" tabindex="0" title="Boston Dynamics — decades of model-based control, now adding Gemini Robotics"></span><span class="dotlabel down" style="left:38%">Boston Dynamics</span>
+      <span class="dot" style="left:62%" tabindex="0" title="Agility — learned components inside an engineered system"></span><span class="dotlabel up" style="left:62%">Agility</span>
+      <span class="dot" style="left:82%" tabindex="0" title="Figure Helix — end-to-end neural control"></span><span class="dotlabel down" style="left:82%">Figure</span>
+      <span class="dot" style="left:92%" tabindex="0" title="Physical Intelligence — end-to-end π-series, published"></span><span class="dotlabel up" style="left:92%">Physical Intelligence</span>
+      <span class="dot" style="left:97%" tabindex="0" title="Skild — one omni-bodied model, any body"></span><span class="dotlabel down" style="left:97%">Skild</span>
+    </div></div>
+    <p class="fig-note">Notice that the left-hand end of this rail contains every company with material revenue.</p>
+  </div>
+
+  <div class="spectrum">
+    <p class="spec-q">3. Where does the training data come from?</p>
+    <p class="spec-note">There is no internet-scale corpus of robot actions, so this is the real competitive
+    question. Teleoperation produces the best data at the worst unit cost. Simulation is free and slightly
+    wrong. Video is abundant and lacks actions. Factory telemetry is the best of all, and you have to own
+    a factory.</p>
+    <div class="spec-wrap"><div class="spec-rail">
+      <div class="poles"><span>Real robots, human-teleoperated</span><span>Simulation and video</span></div>
+      <span class="dot" style="left:6%" tabindex="0" title="1X — teleoperation is the product; operators drive NEO in customers' homes"></span><span class="dotlabel down" style="left:6%">1X</span>
+      <span class="dot" style="left:22%" tabindex="0" title="Hyundai / Boston Dynamics — Metaplant operations feed Atlas training"></span><span class="dotlabel up" style="left:22%">Hyundai / BD</span>
+      <span class="dot" style="left:40%" tabindex="0" title="Physical Intelligence — RECAP: demonstrate, then coach through corrections"></span><span class="dotlabel down" style="left:40%">Physical Intelligence</span>
+      <span class="dot" style="left:58%" tabindex="0" title="Agility — production hours across nine sites"></span><span class="dotlabel up" style="left:58%">Agility</span>
+      <span class="dot" style="left:76%" tabindex="0" title="1X world model — learning tasks from watching video"></span><span class="dotlabel down" style="left:76%">1X world model</span>
+      <span class="dot" style="left:90%" tabindex="0" title="NVIDIA — Isaac, Newton, Cosmos: synthetic data as a platform product"></span><span class="dotlabel up" style="left:90%">NVIDIA</span>
+    </div></div>
+    <p class="fig-note">1X appears twice, at opposite ends. That is not an error: it teleoperates for delivery
+    today and trains a world model on video for tomorrow.</p>
+  </div>
+
+  <div class="spectrum">
+    <p class="spec-q">4. Own the body, or own the brain?</p>
+    <p class="spec-note">Vertical integration buys margin and data; the horizontal play buys reach. NVIDIA has
+    said the quiet part out loud &mdash; it wants to be the Android of generalist robotics, which casts every
+    body maker as a handset vendor.</p>
+    <div class="spec-wrap"><div class="spec-rail">
+      <div class="poles"><span>Vertically integrated body</span><span>Body-agnostic brain</span></div>
+      <span class="dot" style="left:5%" tabindex="0" title="Tesla — designs its own actuators, hands, silicon and model"></span><span class="dotlabel down" style="left:5%">Tesla</span>
+      <span class="dot" style="left:18%" tabindex="0" title="Figure — Helix in-house, BotQ manufacturing in-house"></span><span class="dotlabel up" style="left:18%">Figure</span>
+      <span class="dot cn" style="left:30%" tabindex="0" title="Unitree — own body, own stack, own cost structure"></span><span class="dotlabel down" style="left:30%">Unitree</span>
+      <span class="dot" style="left:50%" tabindex="0" title="Apptronik — own body, Google DeepMind brain"></span><span class="dotlabel up" style="left:50%">Apptronik</span>
+      <span class="dot" style="left:64%" tabindex="0" title="Boston Dynamics — own body, DeepMind brain, Hyundai demand"></span><span class="dotlabel down" style="left:64%">Boston Dynamics</span>
+      <span class="dot" style="left:82%" tabindex="0" title="Google DeepMind — one model across ALOHA, Franka and Apollo, zero-shot"></span><span class="dotlabel up" style="left:82%">Google DeepMind</span>
+      <span class="dot" style="left:92%" tabindex="0" title="Skild — omni-bodied by design"></span><span class="dotlabel down" style="left:92%">Skild</span>
+      <span class="dot" style="left:98%" tabindex="0" title="NVIDIA — compute, simulator and model; no body at all"></span><span class="dotlabel up" style="left:98%">NVIDIA</span>
+    </div></div>
+    <p class="fig-note">Gemini Robotics 1.5 driving Apptronik's Apollo with no robot-specific post-training is
+    the strongest public evidence yet for the right-hand side of this rail.</p>
+  </div>
+
+  <div class="spectrum">
+    <p class="spec-q">5. Sell the robot, or sell the hours?</p>
+    <p class="spec-note">Selling a robot is a capital sale into a procurement cycle. Selling hours is a labour
+    substitute with a comparison price everyone already knows. The second is easier to buy and much harder
+    to deliver, because the vendor absorbs every failure.</p>
+    <div class="spec-wrap"><div class="spec-rail">
+      <div class="poles"><span>Capital sale</span><span>Service / labour substitute</span></div>
+      <span class="dot cn" style="left:8%" tabindex="0" title="Unitree — units sold, including to researchers and consumers"></span><span class="dotlabel down" style="left:8%">Unitree</span>
+      <span class="dot cn" style="left:20%" tabindex="0" title="UBTech — consumer humanoid at CNY 119,800 and up"></span><span class="dotlabel up" style="left:20%">UBTech</span>
+      <span class="dot" style="left:36%" tabindex="0" title="Intuitive — systems plus a recurring instruments and accessories annuity"></span><span class="dotlabel down" style="left:36%">Intuitive</span>
+      <span class="dot" style="left:58%" tabindex="0" title="1X — $20,000 outright or $499 a month"></span><span class="dotlabel up" style="left:58%">1X</span>
+      <span class="dot" style="left:74%" tabindex="0" title="Agility — deployments measured in operating hours"></span><span class="dotlabel down" style="left:74%">Agility</span>
+      <span class="dot" style="left:90%" tabindex="0" title="Symbotic / Exol — warehouse-as-a-service joint venture"></span><span class="dotlabel up" style="left:90%">Symbotic / Exol</span>
+    </div></div>
+    <p class="fig-note">Intuitive's instruments-and-accessories annuity is the model everyone else is trying to
+    reinvent: sell the machine once, sell the consumable forever.</p>
+  </div>
+
+  <div class="spectrum">
+    <p class="spec-q">6. Can the West build a robot without China?</p>
+    <p class="spec-note">This stopped being rhetorical on 28 July. The FCC barred new foreign-produced
+    humanoids and quadrupeds from the US market. It did not, and could not, bar the magnets, gearboxes and
+    sub-assemblies that Western robots are built from.</p>
+    <div class="spec-wrap"><div class="spec-rail">
+      <div class="poles"><span>Dependent on Chinese inputs</span><span>Insulated</span></div>
+      <span class="dot" style="left:8%" tabindex="0" title="Most Western humanoid startups — Chinese magnets and gearboxes throughout the BOM"></span><span class="dotlabel down" style="left:8%">Most startups</span>
+      <span class="dot" style="left:26%" tabindex="0" title="Tesla — Musk confirmed rare-earth export controls hit Optimus"></span><span class="dotlabel up" style="left:26%">Tesla</span>
+      <span class="dot eu" style="left:44%" tabindex="0" title="NEURA — Bosch and Schaeffler on the cap table, European supply relationships"></span><span class="dotlabel down" style="left:44%">NEURA</span>
+      <span class="dot" style="left:60%" tabindex="0" title="Agility — US-built, Schaeffler and Foxconn as strategic partners"></span><span class="dotlabel up" style="left:60%">Agility</span>
+      <span class="dot" style="left:80%" tabindex="0" title="Intuitive — a medical device supply chain qualified over decades"></span><span class="dotlabel down" style="left:80%">Intuitive</span>
+      <span class="dot cn" style="left:95%" tabindex="0" title="Unitree — vertically integrated inside the Chinese supply chain; the US market is what it lost"></span><span class="dotlabel up" style="left:95%">Unitree</span>
+    </div></div>
+    <p class="fig-note">The insulated end of this rail is occupied by a medical device company and by the
+    Chinese incumbent. Neither is a humanoid startup.</p>
+  </div>
+
+  <h3>Three ironies worth naming</h3>
+  <div class="card">
+    <h4>NVIDIA picked a Chinese body for an American platform, weeks before the ban</h4>
+    <p>The Isaac GR00T Reference Humanoid &mdash; the physical embodiment of NVIDIA's robotics platform
+    &mdash; is to be built by Unitree and shipped in late 2026. That was announced on 1 June. On 28 July the
+    FCC barred new Unitree-class devices from the United States, citing a critical vulnerability in Unitree
+    hardware.</p>
+  </div>
+  <div class="card">
+    <h4>The most valuable robot company by revenue has zero autonomy</h4>
+    <p>Intuitive Surgical earns more in a quarter than the Western humanoid sector has earned in total, and
+    a human surgeon drives every single motion. The sector's central premise is that removing the human is
+    where the value is. The evidence so far says the value is in making the human better.</p>
+  </div>
+  <div class="card">
+    <h4>The company with the best deployment evidence has the lowest valuation</h4>
+    <p>Agility Robotics discloses nine customer sites, four named customers and more than 65,000 operating
+    hours, and is going public at roughly $2.5B. Figure discloses none of those things and is valued at $39B.
+    The difference is not performance. It is that one of them has to file.</p>
+  </div>
+</section>
+
+<!-- ============ §5 REALITY LEDGER ============ -->
+<section id="ledger" role="tabpanel" aria-labelledby="tab-ledger">
+  <p class="sec-eyebrow">§5</p>
+  <h2>The reality ledger</h2>
+  <p class="sec-dek">Every deployment claim in this report, graded against five tests. The rubric is printed
+  in full so you can disagree with a placement rather than with the table.</p>
+
+  <div class="card">
+    <h4>The five tests</h4>
+    <ol>
+      <li><b>Units in the field.</b> A verified count of robots doing work. Orders, pre-orders, letters of
+      intent, reservations and production targets do not count.</li>
+      <li><b>A named paying customer</b>, with a duration attached.</li>
+      <li><b>Autonomy share.</b> What proportion of task time runs without a human teleoperating. Undisclosed
+      is treated as unfavourable, because the companies that have good numbers publish them.</li>
+      <li><b>Third-party verification.</b> A customer statement, a regulatory filing, or on-site reporting.
+      A vendor-produced video is not evidence.</li>
+      <li><b>Repeatability.</b> The same task across sites or shifts, with cycle time and accuracy disclosed.</li>
+    </ol>
+    <p style="margin-bottom:0"><b>Grades.</b>
+    <span class="grade shipped">Shipped</span> passes four or five.
+    <span class="grade piloted">Piloted</span> passes two or three: real units doing real work, but bounded.
+    <span class="grade demonstrated">Demonstrated</span> passes one: capability shown outside a demo reel,
+    no named customer in production.
+    <span class="grade announced">Announced</span> passes none: orders, targets, reveals.</p>
+  </div>
+
+  <div class="ledger-ctl" role="group" aria-label="Filter the ledger by grade">
+    <button type="button" data-grade="all" aria-pressed="true">All</button>
+    <button type="button" data-grade="shipped" aria-pressed="false">Shipped</button>
+    <button type="button" data-grade="piloted" aria-pressed="false">Piloted</button>
+    <button type="button" data-grade="demonstrated" aria-pressed="false">Demonstrated</button>
+    <button type="button" data-grade="announced" aria-pressed="false">Announced</button>
+  </div>
+  <div class="scroll-x">
+    <table id="ledger-table">
+      <thead>
+        <tr>
+          <th>Company</th><th>Grade</th><th>Units in the field</th><th>Named customers</th>
+          <th>Autonomy share</th><th>Valuation</th>
+        </tr>
+      </thead>
+      <tbody id="ledger-mount"></tbody>
+    </table>
+  </div>
+  <p class="fig-note" id="ledger-count"></p>
+
+  <figure>
+    <p class="fig-title">What is disclosed, and what is not</p>
+    <p class="fig-sub">Autonomy share, by company. Hatched bars are undisclosed.</p>
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-label">Intuitive Surgical<span class="sub">$2.89B / quarter</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--c-ship)"></div><span class="bar-val">0% autonomous &mdash; surgeon drives every motion, disclosed</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Amazon Robotics<span class="sub">1,000,000 units</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:74%;background:var(--c-ship)"></div><span class="bar-val">High, task-specific</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">1X (NEO)<span class="sub">$20k or $499/mo</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:12%;background:var(--c-demo)"></div><span class="bar-val">Teleoperation is the product, disclosed</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Agility Robotics<span class="sub">9 sites, 65,000 hrs</span></div>
+        <div class="bar-track"><div class="bar-fill hatch" style="width:40%"></div><span class="bar-val">Not disclosed</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Figure AI<span class="sub">$39B valuation</span></div>
+        <div class="bar-track"><div class="bar-fill hatch" style="width:40%"></div><span class="bar-val">Not disclosed</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Apptronik<span class="sub">$935M raised</span></div>
+        <div class="bar-track"><div class="bar-fill hatch" style="width:40%"></div><span class="bar-val">Not disclosed</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Unitree<span class="sub">$9.04B, listed</span></div>
+        <div class="bar-track"><div class="bar-fill hatch" style="width:40%"></div><span class="bar-val">Not disclosed</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">AgiBot<span class="sub">5,168 shipped 2025</span></div>
+        <div class="bar-track"><div class="bar-fill hatch" style="width:40%"></div><span class="bar-val">Not disclosed</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Tesla (Optimus)<span class="sub">50k&ndash;100k unit target</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:2%;background:var(--c-announce)"></div><span class="bar-val">No robots doing useful work, per Musk</span></div>
+      </div>
+    </div>
+    <p class="fig-note">The pattern is the finding: the two companies that disclose an autonomy figure both
+    disclose a low one, and both are commercially successful. Six of nine disclose nothing.</p>
+  </figure>
+
+  <figure>
+    <p class="fig-title">Humanoid shipments, 2025</p>
+    <p class="fig-sub">Estimated units shipped. Hatched bars are companies that did not publish a figure.</p>
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-label">AgiBot<span class="sub">China &middot; 1st globally</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:62%;background:var(--c-china)"></div><span class="bar-val">~5,168 units</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Unitree<span class="sub">China &middot; 2nd globally</span></div>
+        <div class="bar-track"><div class="bar-fill hatch" style="width:40%"></div><span class="bar-val">Rank published, count not</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">UBTech<span class="sub">China &middot; 3rd globally</span></div>
+        <div class="bar-track"><div class="bar-fill hatch" style="width:28%"></div><span class="bar-val">Rank published, count not</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Figure, Tesla, Apptronik,<br>1X, Agility<span class="sub">United States</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:1%;background:var(--c-announce)"></div><span class="bar-val">No shipment figure published by any of them</span></div>
+      </div>
+    </div>
+    <p class="fig-note">Bloomberg reported that Chinese firms dominated global humanoid shipments in 2025, with
+    AgiBot first, Unitree second and UBTech third. Bar widths for Unitree and UBTech reflect rank order, not
+    measured volume. Since then AgiBot has reported producing its 15,000th unit and UBTech has booked 13,361
+    consumer orders &mdash; both are production and order figures, not shipments, and are kept separate for
+    that reason.</p>
+  </figure>
+
+  <h3>Programmes that did not survive contact</h3>
+  <div class="card">
+    <h4>Amazon Blue Jay &mdash; launched October 2025, shut down January 2026</h4>
+    <p>A multi-armed sortation robot for same-day delivery facilities, developed in about a year, which is
+    fast by Amazon's standards. It was cancelled inside four months of launch; the core technology was
+    redirected and the team reassigned. Amazon has more robots deployed than anyone on earth, the best
+    internal data, and complete control of the environment. It still killed the programme. Any model of the
+    sector that cannot accommodate that is too optimistic.</p>
+  </div>
+  <div class="card">
+    <h4>Tesla Optimus &mdash; the gap between the target and the admission</h4>
+    <p>Tesla is converting Model S and X production lines at Fremont to build Optimus, targets 50,000 to
+    100,000 units in 2026, and describes a path to 10 million a year at Giga Texas. In January 2026 Musk
+    acknowledged that no Optimus robots were doing useful work at Tesla, having previously indicated
+    otherwise. Both statements are on the record, three months apart.</p>
+  </div>
+  <div class="card">
+    <h4>Johnson &amp; Johnson Ottava &mdash; what a regulated timeline actually costs</h4>
+    <p>Delayed by two years, granted an investigational device exemption in late 2024, clinical study
+    completed and presented in 2026, now filed for De Novo classification. This is what it takes to put a
+    robot near a person under a regulator's eye. Humanoid pilots announced and converted inside twelve
+    months are not operating under the same constraints &mdash; yet.</p>
+  </div>
+</section>
+
+<!-- ============ §6 MONEY ============ -->
+<section id="money" role="tabpanel" aria-labelledby="tab-money">
+  <p class="sec-eyebrow">§6</p>
+  <h2>The money</h2>
+  <p class="sec-dek">Robotics startups raised more in the first seven months of 2026 than in the whole of
+  2025, and more than in 2021, the previous peak. Where it went, and what it bought.</p>
+
+  <figure>
+    <p class="fig-title">Robotics startup funding, global</p>
+    <p class="fig-sub">Crunchbase category, which is wider than this report's scope: it includes autonomous
+    vessels and defence.</p>
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-label">2021<span class="sub">previous peak</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:47%;background:var(--c-announce)"></div><span class="bar-val">$14.1B</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">2025<span class="sub">full year</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:50%;background:var(--c-pilot)"></div><span class="bar-val">$15.0B</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">2026<span class="sub">1 Jan &ndash; early Aug</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:57%;background:var(--c-us)"></div><span class="bar-val">$18.8B, five months still to run</span></div>
+      </div>
+    </div>
+    <p class="fig-note">Source: Crunchbase News. Note the discrepancy in §7, conflict 6: a widely repeated
+    figure of $40.7B for 2025 does not reconcile with Crunchbase's $15B, and this report uses Crunchbase.</p>
+  </figure>
+
+  <h3>The ledger</h3>
+  <p>Disclosed rounds of roughly $500M or more into physical AI since September 2025, plus the two
+  public-market events. Rounds reported as under negotiation are listed but excluded from totals.</p>
+  <div class="scroll-x">
+    <table>
+      <thead>
+        <tr><th>Date</th><th>Company</th><th>Round</th><th class="num">Amount</th><th class="num">Valuation</th><th>Status</th></tr>
+      </thead>
+      <tbody id="rounds-mount"></tbody>
+    </table>
+  </div>
+  <p class="fig-note" id="rounds-total"></p>
+
+  <figure>
+    <p class="fig-title">Valuation, against what is publicly verifiable</p>
+    <p class="fig-sub">Bars are valuation. The label is the strongest deployment evidence in the public record.</p>
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-label">Figure AI</div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c-us)"></div><span class="bar-val">$39.0B &middot; no unit count disclosed</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Skild AI</div>
+        <div class="bar-track"><div class="bar-fill" style="width:36%;background:var(--c-us)"></div><span class="bar-val">$14.0B &middot; ~$30M revenue disclosed</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Unitree</div>
+        <div class="bar-track"><div class="bar-fill" style="width:23%;background:var(--c-china)"></div><span class="bar-val">$9.0B &middot; CNY 1.7B 2025 revenue, listed</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">NEURA Robotics</div>
+        <div class="bar-track"><div class="bar-fill" style="width:18%;background:var(--c-eu)"></div><span class="bar-val">$7.0B &middot; no unit count disclosed</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Physical Intelligence</div>
+        <div class="bar-track"><div class="bar-fill" style="width:14%;background:var(--c-us)"></div><span class="bar-val">$5.6B &middot; published models, no named deployment</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Apptronik</div>
+        <div class="bar-track"><div class="bar-fill" style="width:13%;background:var(--c-us)"></div><span class="bar-val">$5.0B &middot; GXO evaluation still in a lab</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Agility Robotics</div>
+        <div class="bar-track"><div class="bar-fill" style="width:6.4%;background:var(--c-ship)"></div><span class="bar-val">$2.5B &middot; 9 sites, 4 named customers, 65,000 hours</span></div>
+      </div>
+    </div>
+    <p class="fig-note">Valuations are post-money or implied by the transaction. The company with the most
+    disclosed evidence is valued at one-fifteenth of the company with the least.</p>
+  </figure>
+
+  <figure>
+    <p class="fig-title">Revenue, on a single axis</p>
+    <p class="fig-sub">Most recent disclosed period. Not annualised, not adjusted.</p>
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-label">Intuitive Surgical<span class="sub">Q2 2026</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--c-ship)"></div><span class="bar-val">$2,890M in one quarter</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Symbotic<span class="sub">Q3 FY26 guidance</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:24.6%;background:var(--c-ship)"></div><span class="bar-val">$700&ndash;720M in one quarter</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Unitree<span class="sub">FY2025</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:8.7%;background:var(--c-china)"></div><span class="bar-val">CNY 1.7B (~$252M) for a full year</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Skild AI<span class="sub">a few months</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:1%;background:var(--c-pilot)"></div><span class="bar-val">~$30M</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Figure, Tesla Optimus,<br>Apptronik, 1X, NEURA</div>
+        <div class="bar-track"><div class="bar-fill hatch" style="width:30%"></div><span class="bar-val">Not disclosed &middot; combined valuation above $56B</span></div>
+      </div>
+    </div>
+    <p class="fig-note">Unitree converted at approximately 6.75 CNY/USD. Intuitive's single quarter is roughly
+    eleven times Unitree's entire 2025.</p>
+  </figure>
+
+  <figure>
+    <p class="fig-title">Where China sits in the bill of materials</p>
+    <p class="fig-sub">Share of global capacity, by input.</p>
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-label">Magnet processing<span class="sub">and refining</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:90%;background:var(--c-china)"></div><span class="bar-val">~90%</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Rare-earth mining</div>
+        <div class="bar-track"><div class="bar-fill" style="width:69%;background:var(--c-china)"></div><span class="bar-val">~69%</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Industrial robot<span class="sub">installations, 2024</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:54%;background:var(--c-china)"></div><span class="bar-val">54% of the world</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Chinese suppliers'<span class="sub">share of their home market</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:57%;background:var(--c-china)"></div><span class="bar-val">57%, up from ~28% a decade ago</span></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Gearbox share of<span class="sub">actuator cost</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:40%;background:var(--c-demo)"></div><span class="bar-val">30&ndash;50%</span></div>
+      </div>
+    </div>
+    <p class="fig-note">Sources: McKinsey (magnets, gearbox cost), IFR World Robotics (installations, domestic
+    share). The last bar is a cost share, not a country share, and is shown for scale.</p>
+  </figure>
+</section>
+
+<!-- ============ §7 METHOD ============ -->
+<section id="method" role="tabpanel" aria-labelledby="tab-method">
+  <p class="sec-eyebrow">§7</p>
+  <h2>Method, conflicts &amp; sources</h2>
+
+  <h3>Scope</h3>
+  <p>Physical AI, drawn to exclude three adjacent industries that each deserve their own report:</p>
+  <ul>
+    <li><b>Autonomous vehicles</b> &mdash; a separate regulatory regime, a separate capital structure, and a
+    decade-longer history. Saronic appears once in the funding ledger, marked out of scope, only so the
+    totals reconcile with Crunchbase's wider robotics category.</li>
+    <li><b>Defence drones and autonomous weapons</b> &mdash; procurement dynamics that have almost nothing in
+    common with commercial robotics.</li>
+    <li><b>Maritime and space robotics</b> &mdash; different physics, different customers.</li>
+  </ul>
+  <p>What is in: humanoids, mobile manipulation, warehouse and logistics automation, surgical, agricultural
+  and industrial robotics, and the model, simulation, component and supply-chain layers beneath them.</p>
+
+  <h3>Sourcing</h3>
+  <p>This report was compiled on 7 August 2026 against a deliberate tier-1 restriction: company filings and
+  earnings releases, exchange disclosures, FCC and ISO primary documents, and reporting from Bloomberg, CNBC,
+  TechCrunch, South China Morning Post, Nikkei, Rest of World, The Robot Report, IEEE Spectrum, Crunchbase
+  News, IFR, McKinsey and TrendForce.</p>
+  <p>Robotics has an unusually dense layer of search-optimised aggregator content that recycles and inflates
+  figures. Several numbers that appear widely online &mdash; a $40.7B 2025 robotics funding total, a
+  "$25 per operating hour" robots-as-a-service benchmark, teleoperation data costs falling from $340 to $118
+  an hour, and a set of precise Figure-at-BMW performance metrics &mdash; could not be traced to a tier-1
+  source and have been left out rather than repeated. Their absence from this page is deliberate.</p>
+
+  <h3>Conflicts log</h3>
+  <p>Where sources disagree, the disagreement is recorded rather than smoothed.</p>
+  <div class="scroll-x">
+    <table>
+      <thead><tr><th>#</th><th>Claim</th><th>The disagreement</th><th>What this report uses, and why</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="num">1</td>
+          <td>2025 global robotics venture funding</td>
+          <td>$40.7B, up 74% year on year (widely repeated, tier 2) against $15.0B (Crunchbase News)</td>
+          <td><b>$15.0B.</b> Crunchbase is tier 1 and internally consistent with its own 2021 and 2026 figures. The larger number most likely bundles autonomous vehicles, defence and late-stage corporate deals.</td>
+        </tr>
+        <tr>
+          <td class="num">2</td>
+          <td>Agility deployment scale</td>
+          <td>"More than 100,000 totes at GXO" (tier 2) against "more than 65,000 operating hours across nine sites" (SEC filing and joint press release)</td>
+          <td><b>65,000 hours.</b> Tier 1, and hours across named sites is a harder measure than totes at one.</td>
+        </tr>
+        <tr>
+          <td class="num">3</td>
+          <td>Physical Intelligence valuation</td>
+          <td>$5.6B closed (Nov 2025), ~$11B reported in talks (Mar 2026), "$11B target" (Jul 2026)</td>
+          <td><b>$5.6B as the last confirmed close</b>, with the $11B flagged as reported-in-talks and excluded from totals. The July item recycles the March report; it is one round, not two.</td>
+        </tr>
+        <tr>
+          <td class="num">4</td>
+          <td>Apptronik valuation</td>
+          <td>$5B (CNBC) against "more than $5.5B" (Bloomberg), same round, same day</td>
+          <td><b>$5B</b>, the more conservative figure, with the conflict noted. Both outlets are tier 1; the difference is probably pre- versus post-money.</td>
+        </tr>
+        <tr>
+          <td class="num">5</td>
+          <td>Harmonic drive supply</td>
+          <td>"Fewer than five companies can mass-produce harmonic drives" (tier 2) against McKinsey's finding that aggregate capacity is sufficient and the constraint is qualifying robotics-grade configurations</td>
+          <td><b>McKinsey's version.</b> Tier 1, and it identifies a more precise mechanism. The popular framing overstates the scarcity and understates the qualification problem.</td>
+        </tr>
+        <tr>
+          <td class="num">6</td>
+          <td>AgiBot cumulative units</td>
+          <td>5,168 <i>shipped</i> in 2025 (Bloomberg) against a 10,000th and then 15,000th unit <i>produced</i> (company milestones)</td>
+          <td><b>Both, labelled.</b> Produced is not shipped and shipped is not deployed. Collapsing the three is exactly the error §5 exists to prevent.</td>
+        </tr>
+        <tr>
+          <td class="num">7</td>
+          <td>NVIDIA Jetson Thor compute</td>
+          <td>1,200 TFLOPS against 2,000 TFLOPS in different NVIDIA-derived materials</td>
+          <td><b>Neither quoted as a headline figure.</b> The discrepancy is almost certainly dense versus sparse or reduced-precision throughput. The 40 to 70 watt envelope is the number that matters for robot design and is consistent across sources.</td>
+        </tr>
+        <tr>
+          <td class="num">8</td>
+          <td>Figure at BMW Spartanburg</td>
+          <td>Precise performance metrics (operating hours, parts handled, cycle time, placement accuracy) circulate widely but appear only in tier-2 outlets</td>
+          <td><b>Omitted.</b> Tier-1 coverage confirms the deployment and the progression to Figure 03 at Leipzig, but not the metrics.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Volatility tiers</h3>
+  <p>High churn, verified first and expected to move within weeks: valuations, unit counts, funding status,
+  the FCC exemption process, Unitree's post-listing price. Medium churn, months: deployment counts, model
+  releases, production targets. Low churn, quarters to years: supply-chain concentration, safety standards,
+  installed industrial base.</p>
+
+  <h3>Watchlist &mdash; eight things that would change this page</h3>
+  <ol>
+    <li><b>Unitree's post-IPO disclosure.</b> A listed company must publish unit economics. It will be the
+    first real gross-margin data anyone has for a humanoid.</li>
+    <li><b>The Agility SPAC closing.</b> A second set of audited humanoid financials, and the first for a
+    US company.</li>
+    <li><b>FCC exemptions.</b> The rule allows them on a national-security finding. Who gets one, and on what
+    basis, defines how real the wall is.</li>
+    <li><b>Chinese countermeasures.</b> Beijing has threatened them and has used rare-earth licensing before.
+    Magnets are the obvious lever.</li>
+    <li><b>Optimus at Fremont.</b> Production was to begin in late July or August 2026. An actual unit count
+    would be the single most informative number in the sector.</li>
+    <li><b>UBTech U1 deliveries from 16 September.</b> 13,361 orders convert, or they do not.</li>
+    <li><b>Figure disclosing anything.</b> A unit count, an autonomy rate, or a customer statement would move
+    it up the ledger immediately.</li>
+    <li><b>The first humanoid-specific safety standard.</b> The IEEE study group has framed the gap; someone
+    has to close it before humanoids work near people at scale.</li>
+  </ol>
+
+  <h3>Caveats</h3>
+  <p>Valuations, unit counts, shipment estimates and revenue figures are press-reported or company-stated
+  unless drawn from a filing, and are not independently verified. Evidence grades, fault-line placements and
+  whitespace assessments are editorial judgement. August is a partial month. Nothing here is investment
+  advice. This report is not affiliated with, endorsed by, or published by any company named.</p>
+
+  <h3>Principal sources</h3>
+  <div class="scroll-x">
+    <table>
+      <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td>FCC &mdash; Covered List fact sheet, national security determination, FAQ</td><td>The 28 July import restriction and its stated basis</td></tr>
+        <tr><td>SEC &mdash; Intuitive Surgical 8-K and 10-Q, Symbotic 10-Q, Churchill Capital Corp XI 8-K and 425</td><td>Revenue, backlog, the Agility transaction</td></tr>
+        <tr><td>Bloomberg</td><td>Unitree IPO pricing, Figure and Skild valuations, 2025 humanoid shipment rankings, Hyundai</td></tr>
+        <tr><td>CNBC</td><td>Unitree pricing, Apptronik, NEURA, Amazon Vulcan, the FCC ban and China's response, Tesla</td></tr>
+        <tr><td>TechCrunch</td><td>Agility SPAC, Apptronik, Skild, Physical Intelligence, Amazon Blue Jay, NVIDIA platform strategy</td></tr>
+        <tr><td>South China Morning Post</td><td>Unitree prospectus and Q1 profits, UBTech U1 orders, US-China robotics rivalry</td></tr>
+        <tr><td>The Robot Report</td><td>Deployment detail across Agility, Figure, 1X, Apptronik, Boston Dynamics, NVIDIA, AgiBot; ISO and IEEE standards</td></tr>
+        <tr><td>IEEE Spectrum</td><td>FCC Covered List analysis, supply-chain consequences</td></tr>
+        <tr><td>Electrek</td><td>Optimus production timeline and the January admission</td></tr>
+        <tr><td>Crunchbase News</td><td>Robotics venture totals for 2021, 2025 and 2026</td></tr>
+        <tr><td>McKinsey</td><td>Humanoid supply-chain constraints, magnet concentration, gearbox cost share</td></tr>
+        <tr><td>IFR World Robotics</td><td>Installed base, installations, Chinese domestic supplier share</td></tr>
+        <tr><td>TrendForce</td><td>Chinese humanoid output growth and shipment concentration</td></tr>
+        <tr><td>Google DeepMind</td><td>Gemini Robotics 1.5, ER 1.5 and On-Device capabilities</td></tr>
+        <tr><td>Rest of World, Nikkei Asia</td><td>Unitree filing, UBTech consumer launch</td></tr>
+        <tr><td>ISO</td><td>ISO 10218-1:2025 and 10218-2:2025 scope</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="fig-note">Per-claim source links are attached to each company card in §3 and to each round in the
+  §6 ledger. Underlying data ships with this page and is also published as
+  <span class="mono">data/companies.json</span> and <span class="mono">data/rounds.json</span> in the repository.</p>
+</section>
+
+</main>
+
+<footer>
+  <div class="shell">
+    COMPANION REPORTS:
+    <a href="https://vivekally.github.io/ai-stack-report/">THE AI TECHNOLOGY STACK</a> &middot;
+    <a href="https://vivekally.github.io/ai-labs-briefing-2026/">THE STATE OF THE LABS</a> &middot;
+    <a href="https://vivekally.github.io/ai-frontier-tracker-2026/">THE FRONTIER BOARD</a> &middot;
+    <a href="https://vivekally.github.io/">INDEX</a><br>
+    COMPILED 7 AUGUST 2026 &middot; TIER-1 SOURCED &middot; CONFLICTS LOGGED, NOT SMOOTHED &middot;
+    SINGLE-FILE HTML, NO TRACKING &middot; NOT AFFILIATED WITH ANY COMPANY NAMED
+  </div>
+</footer>
+
+<script id="companies-data" type="application/json">[{"id":"figure","name":"Figure AI","group":"us-humanoid","region":"United States","layers":[10,8],"form_factor":"Humanoid","brain":"In-house (Helix)","total_raised_usd_m":1754,"valuation_usd_m":39000,"revenue_note":"Not disclosed","units_field":null,"units_basis":"Not disclosed. BotQ line rated up to 12,000/year; stated goal 100,000 robots over four years.","customers":["BMW Group"],"autonomy_share":"Not disclosed","grade":"piloted","grade_note":"Figure 02 ran at BMW Spartanburg and Figure 03 is now deployed; BMW Leipzig moved from test deployments in Dec 2025 and April 2026 to a pilot phase from summer 2026. No unit count, no autonomy rate, and the CEO declined to answer BMW questions onstage in June 2025. The most valuable company in the sector on the thinnest public evidence.","sources":["https://www.bloomberg.com/news/articles/2025-09-16/robotics-startup-figure-ai-valued-at-39-billion-in-new-funding","https://www.therobotreport.com/bmw-group-deploys-figure-03-humanoid-after-tests-previous-version/","https://www.therobotreport.com/figure-ai-unveils-botq-high-volume-humanoid-manufacturing-facility/","https://techcrunch.com/2025/06/06/figure-ai-ceo-skips-live-demo-sidesteps-bmw-deal-questions-on-stage-at-tech-conference/"]},{"id":"tesla-optimus","name":"Tesla (Optimus)","group":"us-humanoid","region":"United States","layers":[10,8,5],"form_factor":"Humanoid","brain":"In-house","total_raised_usd_m":null,"valuation_usd_m":null,"revenue_note":"No Optimus revenue. Funded from Tesla's balance sheet.","units_field":0,"units_basis":"Musk confirmed in January 2026 that no Optimus robots are doing useful work at Tesla. Production was to begin at Fremont in late July or August 2026.","customers":[],"autonomy_share":"n/a","grade":"demonstrated","grade_note":"The largest stated ambition in the sector — a 50,000 to 100,000 unit target for 2026, a 1M/year Fremont run-rate by year-end, 10M/year eventually at Giga Texas — against an admission that zero robots are doing useful work. Tesla is ending Model S/X production to convert the lines. Gen 3 reveal has slipped repeatedly.","sources":["https://electrek.co/2026/01/28/musk-admits-no-optimus-robots-are-doing-useful-work-at-tesla-after-claiming-otherwise/","https://www.cnbc.com/2026/01/28/tesla-ending-model-s-x-production.html","https://www.therobotreport.com/from-evs-to-robotics-tesla-targets-10m-optimus-units-with-new-texas-plant/","https://electrek.co/2026/04/22/tesla-optimus-production-fremont-model-sx-line/"]},{"id":"agility","name":"Agility Robotics","group":"us-humanoid","region":"United States","layers":[10,11],"form_factor":"Humanoid (bipedal, Digit)","brain":"In-house","total_raised_usd_m":null,"valuation_usd_m":2500,"revenue_note":"Undisclosed; SPAC filings are the first public financials.","units_field":null,"units_basis":"Nine customer sites; more than 65,000 operating hours accumulated across them. Seven Digits going into Toyota Motor Manufacturing Canada after a year-long pilot.","customers":["Schaeffler","GXO Logistics","Toyota Motor Manufacturing Canada","Mercado Libre"],"autonomy_share":"Not disclosed","grade":"shipped","grade_note":"The strongest evidence base of any Western humanoid company, and the only one whose numbers are going into a public filing. Nine named sites, four named customers, 65,000 hours, and a pilot that converted into a purchase agreement. Going public via Churchill Capital Corp XI at roughly $2.5B, ticker AGLT.","sources":["https://techcrunch.com/2026/06/24/agility-robotics-plans-to-go-public-via-spac-in-a-2-5b-deal/","https://www.sec.gov/Archives/edgar/data/2074973/000121390026071290/ea029548401ex99-1.htm","https://www.therobotreport.com/humanoid-maker-agility-robotics-go-public-through-spac-merger/"]},{"id":"apptronik","name":"Apptronik","group":"us-humanoid","region":"United States","layers":[10],"form_factor":"Humanoid (Apollo)","brain":"Partner models (Google DeepMind)","total_raised_usd_m":935,"valuation_usd_m":5000,"revenue_note":"Not disclosed","units_field":null,"units_basis":"Not disclosed. GXO evaluation is still in a laboratory setting to tune the model before any distribution-centre deployment.","customers":["Mercedes-Benz","GXO Logistics"],"autonomy_share":"Not disclosed","grade":"piloted","grade_note":"Apollo is the reference body for Gemini Robotics 1.5, which is real technical validation. But the GXO engagement is explicitly still in a lab, not a warehouse. Also launched Elevate Robotics for non-humanoid form factors — a hedge against its own thesis.","sources":["https://www.cnbc.com/2026/02/11/apptronik-raises-520-million-at-5-billion-valuation-for-apollo-robot.html","https://techcrunch.com/2026/02/11/humanoid-robot-startup-apptronik-has-now-raised-935m-at-a-5b-valuation/","https://www.therobotreport.com/apptronik-brings-in-another-520m-to-ramp-up-apollo-production/","https://www.therobotreport.com/apptronik-launches-elevate-robotics-to-build-non-humanoid-robots/"]},{"id":"1x","name":"1X Technologies","group":"us-humanoid","region":"Norway / United States","layers":[10,8,6],"form_factor":"Humanoid (NEO)","brain":"In-house (Redwood, world model)","total_raised_usd_m":null,"valuation_usd_m":null,"revenue_note":"$20,000 purchase or $499/month subscription. Pre-order count undisclosed.","units_field":null,"units_basis":"First consumer deliveries due in 2026 from the Hayward, California line. Pre-order count not disclosed; company says it 'far exceeded' its goal.","customers":["Consumer households (pre-order)"],"autonomy_share":"Teleoperation is the product, not a fallback","grade":"announced","grade_note":"The most honest company in the sector about teleoperation and the most exposed by it: owners schedule a 1X teleoperator for chores NEO cannot do, and human operators look through the robot's eyes inside the home. Also signed a deal to put its 'home' humanoid into factories and warehouses — the opposite of its stated market.","sources":["https://www.therobotreport.com/1x-announces-pre-order-launch-neo-humanoid-robot/","https://www.therobotreport.com/teleop-not-autonomy-the-path-for-1x-neo-humanoid/","https://www.therobotreport.com/1x-begins-production-neo-humanoid-robots-at-hayward-california-facility/","https://techcrunch.com/2025/12/11/1x-struck-a-deal-to-send-its-home-humanoids-to-factories-and-warehouses/"]},{"id":"boston-dynamics","name":"Boston Dynamics","group":"us-humanoid","region":"United States (Hyundai)","layers":[10],"form_factor":"Humanoid (Atlas), quadruped (Spot)","brain":"Google DeepMind Gemini Robotics","total_raised_usd_m":null,"valuation_usd_m":null,"revenue_note":"Spot and Stretch are commercial products; Atlas is not yet.","units_field":null,"units_basis":"Hyundai has committed to buying 'tens of thousands' of robots. Atlas shown working at the Georgia Metaplant. Hyundai targets up to 30,000 humanoids a year by 2028 and US factory deployment from 2028.","customers":["Hyundai Motor Group"],"autonomy_share":"Not disclosed","grade":"demonstrated","grade_note":"The strongest captive-demand story in the sector — an owner that is also the customer — but the dates are 2028 and 2030, not now. The Robot Metaplant Application Center opening in 2026 turns Hyundai factory data into Atlas training data, which is the vertically integrated data engine everyone else has to buy.","sources":["https://www.therobotreport.com/hyundai-purchase-tens-of-thousands-boston-dynamics-robots/","https://www.cnbc.com/2026/01/06/hyundai-motor-group-plans-to-deploy-humanoid-robots-at-us-factory-from-2028.html","https://www.therobotreport.com/boston-dynamics-shows-atlas-humanoid-working-georgia-hyundai-plant/","https://techcrunch.com/2026/01/05/boston-dynamicss-next-gen-humanoid-robot-will-have-google-deepmind-dna/"]},{"id":"physical-intelligence","name":"Physical Intelligence","group":"us-brain","region":"United States","layers":[8],"form_factor":"Body-agnostic","brain":"Own (π-series)","total_raised_usd_m":1000,"valuation_usd_m":5600,"revenue_note":"Not disclosed","units_field":null,"units_basis":"n/a — sells the model, not the body.","customers":[],"autonomy_share":"n/a","grade":"demonstrated","grade_note":"π0 was open-sourced; π0.6 introduced RECAP, training by demonstration and coaching through corrections, which doubled throughput on tasks like inserting an espresso filter, folding unseen laundry and assembling boxes; π0.7 followed. Real technical progress, published. No named commercial deployment. Reported in March 2026 to be raising about $1B at more than $11B; that round has not been confirmed closed.","sources":["https://www.bloomberg.com/news/articles/2025-11-20/robotics-startup-physical-intelligence-valued-at-5-6-billion-in-new-funding","https://techcrunch.com/2026/03/27/physical-intelligence-is-reportedly-in-talks-to-raise-1-billion-again/","https://techcrunch.com/2026/04/16/physical-intelligence-a-hot-robotics-startup-says-its-new-robot-brain-can-figure-out-tasks-it-was-never-taught/","https://www.therobotreport.com/physical-intelligence-open-sources-pi0-robotics-foundation-model/"]},{"id":"skild","name":"Skild AI","group":"us-brain","region":"United States","layers":[8],"form_factor":"Omni-bodied","brain":"Own (Skild Brain)","total_raised_usd_m":1835,"valuation_usd_m":14000,"revenue_note":"About $30M generated in a few months across security, warehouses and manufacturing — a rare disclosed revenue figure for a model company.","units_field":null,"units_basis":"n/a — sells the model, not the body.","customers":["Undisclosed security, warehouse and manufacturing operators"],"autonomy_share":"Not disclosed","grade":"piloted","grade_note":"The only robot-brain company with a public revenue number. Claims Skild Brain controls quadrupeds, humanoids, tabletop arms and mobile manipulators without prior knowledge of the body. Valuation tripled to more than $14B roughly seven months after a $135M Series B at $4.5B.","sources":["https://news.crunchbase.com/venture/robotics-startup-skild-ai-triples-valuation/","https://techcrunch.com/2026/01/14/robotic-software-maker-skild-ai-hits-14b-valuation/","https://www.therobotreport.com/skild-ai-raises-1-4b-building-omni-bodied-robot-skild-brain/"]},{"id":"nvidia","name":"NVIDIA","group":"bigtech","region":"United States","layers":[5,6,8],"form_factor":"Platform","brain":"Isaac GR00T","total_raised_usd_m":null,"valuation_usd_m":null,"revenue_note":"Robotics is a rounding error against data-centre revenue. The strategic position is not.","units_field":null,"units_basis":"110 partners across robot brains, industrial automation and humanoids as of GTC 2026.","customers":["Agility Robotics","Neura Robotics","Skild AI","Unitree","and ~110 others"],"autonomy_share":"n/a","grade":"shipped","grade_note":"Sells the compute (Jetson Thor: Blackwell, 64GB, 40 to 70W), the simulator (Isaac, plus the Newton physics engine built with Google DeepMind and Disney Research and hosted by the Linux Foundation), and the model (GR00T N1.6, reasoning through Cosmos Reason). Wants to be the Android of generalist robotics. Selected Unitree to build its GR00T reference humanoid — a Chinese body for an American platform, weeks before the FCC banned new Chinese robots.","sources":["https://www.therobotreport.com/nvidia-jetson-thor-brings-2k-teraflops-of-ai-compute-to-robots/","https://www.therobotreport.com/nvidia-launches-newton-physics-engine-gr00t-ai-corl-2025/","https://techcrunch.com/2026/01/05/nvidia-wants-to-be-the-android-of-generalist-robotics/","https://www.cnbc.com/2026/06/01/nvidia-unitree-humanoid-robotics-system-researchers.html"]},{"id":"google-deepmind","name":"Google DeepMind","group":"bigtech","region":"United States / United Kingdom","layers":[8,6],"form_factor":"Body-agnostic","brain":"Gemini Robotics","total_raised_usd_m":null,"valuation_usd_m":null,"revenue_note":"n/a","units_field":null,"units_basis":"n/a","customers":["Apptronik","Boston Dynamics"],"autonomy_share":"n/a","grade":"demonstrated","grade_note":"Gemini Robotics 1.5 controls ALOHA, bi-arm Franka and Apptronik's Apollo with no robot-specific post-training, and transfers skills between embodiments zero-shot — the strongest published evidence that one brain can drive many bodies. Gemini Robotics-ER 1.5 reasons about the physical world and calls digital tools; an On-Device variant runs locally. ER 1.5 is in the Gemini API; 1.5 itself is limited to select partners.","sources":["https://deepmind.google/blog/gemini-robotics-15-brings-ai-agents-into-the-physical-world/","https://deepmind.google/blog/gemini-robotics-on-device-brings-ai-to-local-robotic-devices/","https://www.therobotreport.com/gemini-robotics-1-5-enables-agentic-experiences-explains-google-deepmind/"]},{"id":"amazon","name":"Amazon Robotics","group":"bigtech","region":"United States","layers":[11,10],"form_factor":"Purpose-built","brain":"In-house","total_raised_usd_m":null,"valuation_usd_m":null,"revenue_note":"Internal cost centre, not a product line.","units_field":1000000,"units_basis":"One millionth robot deployed; 75% of global deliveries are robot-assisted in some way.","customers":["Itself"],"autonomy_share":"Task-specific, high","grade":"shipped","grade_note":"By unit count, the largest robotics deployment in history, and none of it is humanoid. Vulcan, which can feel what it grips, expands to more US and German sites in 2026. Also the sector's most useful negative datapoint: Blue Jay, a multi-arm sortation robot launched in October 2025, was shut down inside four months.","sources":["https://techcrunch.com/2025/07/01/amazon-deploys-its-1-millionth-robot-releases-generative-ai-model/","https://www.cnbc.com/2025/05/07/meet-amazons-robot-vulcan-the-first-with-a-sense-of-touch.html","https://techcrunch.com/2026/02/18/amazon-halts-blue-jay-robotics-project-after-less-than-six-months/"]},{"id":"unitree","name":"Unitree Robotics","group":"china","region":"China","layers":[10],"form_factor":"Humanoid and quadruped","brain":"In-house","total_raised_usd_m":904,"valuation_usd_m":9040,"revenue_note":"2025 revenue CNY 1.7B, more than quadrupled. Humanoids CNY 867.8M, now the largest line ahead of quadrupeds. US sales were 13.3% of revenue. Q1 2026 profits fell sharply.","units_field":null,"units_basis":"Second-largest humanoid shipper globally in 2025 behind AgiBot. With AgiBot, projected at roughly 80% of Chinese shipments in 2026.","customers":["Research institutions","Consumer","NVIDIA (GR00T reference humanoid)"],"autonomy_share":"Not disclosed","grade":"shipped","grade_note":"Priced its Shanghai STAR Market IPO on 6 August 2026 at CNY 150.8 a share, valuing it around CNY 61B (about $9.04B) and raising roughly $904M — the first embodied-AI listing on China's A-share market, with DeepSeek among the strategic investors. Ten days earlier the FCC had barred new Chinese mobile robots from the US, citing a critical vulnerability in Unitree hardware. 13.3% of its revenue is the market that just closed.","sources":["https://www.cnbc.com/2026/08/06/chinese-humanoid-robot-maker-unitree-prices-ipo-at-9-billion-valuation.html","https://www.bloomberg.com/news/articles/2026-08-06/china-s-unitree-seeks-904-million-in-first-mainland-robotic-ipo","https://www.scmp.com/tech/tech-trends/article/3362441/unitree-launch-ipo-next-week-us-china-robotics-rivalry-intensifies","https://restofworld.org/2026/unitree-china-humanoid-robot-shanghai-ipo/"]},{"id":"agibot","name":"AgiBot (Zhiyuan)","group":"china","region":"China","layers":[10,8],"form_factor":"Humanoid and wheeled","brain":"In-house (GO-1)","total_raised_usd_m":null,"valuation_usd_m":null,"revenue_note":"Not disclosed","units_field":5168,"units_basis":"An estimated 5,168 robots shipped in 2025 — the largest humanoid shipper in the world. Separately: 10,000th unit produced in March 2026, 15,000th in July 2026. Produced is not shipped; both numbers are reported.","customers":["Industrial and commercial operators in China","US market entry"],"autonomy_share":"Not disclosed","grade":"shipped","grade_note":"Shipped more humanoids in 2025 than any company in the world, and more than every US humanoid startup combined. Made its US debut having already shipped more than 5,100 units — into a market that has since been closed to it.","sources":["https://www.bloomberg.com/news/articles/2026-01-08/chinese-firms-dominated-global-humanoid-robot-shipments-in-2025","https://www.therobotreport.com/agibot-rolls-out-10000th-humanoid-robot/","https://www.therobotreport.com/agibot-makes-u-s-debut-with-more-than-5100-robots-shipped/","https://www.trendforce.com/presscenter/news/20260409-13007.html"]},{"id":"ubtech","name":"UBTech Robotics","group":"china","region":"China","layers":[10],"form_factor":"Humanoid","brain":"In-house","total_raised_usd_m":null,"valuation_usd_m":null,"revenue_note":"U1 priced from CNY 119,800 (about $17,650) to CNY 990,000.","units_field":null,"units_basis":"13,361 orders for the U1 consumer humanoid by 30 June, less than a month after pre-sales opened. First deliveries scheduled for 16 September 2026.","customers":["Chinese consumers","Industrial partners"],"autonomy_share":"Not disclosed","grade":"announced","grade_note":"The largest consumer humanoid order book yet disclosed anywhere, and a useful test of whether Chinese consumer demand is real: orders were taken in June, deliveries start in September. Orders are not deliveries and deliveries are not retention. Third-largest Chinese humanoid shipper in 2025.","sources":["https://www.scmp.com/tech/tech-trends/article/3362557/first-impressions-count-chinese-buyers-open-their-homes-ubtechs-consumer-humanoids","https://www.scmp.com/tech/tech-trends/article/3358884/ubtechs-lifelike-humanoid-robots-built-companionship-arriving-homes-across-china","https://www.bloomberg.com/news/articles/2026-01-08/chinese-firms-dominated-global-humanoid-robot-shipments-in-2025"]},{"id":"neura","name":"NEURA Robotics","group":"europe-asia","region":"Germany","layers":[10],"form_factor":"Cognitive cobots and humanoid","brain":"In-house","total_raised_usd_m":1400,"valuation_usd_m":7000,"revenue_note":"Not disclosed","units_field":null,"units_basis":"Not disclosed","customers":["European industrial partners"],"autonomy_share":"Not disclosed","grade":"demonstrated","grade_note":"Europe's largest physical-AI raise: a Series C of up to $1.4B at roughly $7B, backed simultaneously by Tether, Qualcomm, Amazon, Nvidia, Bosch, Schaeffler and the European Investment Bank. That investor list — crypto treasury, US chipmakers, German industrials and a public bank — is the clearest single picture of who is funding European sovereignty in robotics.","sources":["https://www.cnbc.com/2026/06/10/neura-robotics-funding-ai-humanoid-robots.html","https://www.therobotreport.com/neura-robotics-raise-up-1-4b-in-series-c-funding-physical-ai/"]},{"id":"hyundai","name":"Hyundai Motor Group","group":"europe-asia","region":"South Korea","layers":[10,11],"form_factor":"Humanoid (via Boston Dynamics)","brain":"Google DeepMind","total_raised_usd_m":null,"valuation_usd_m":null,"revenue_note":"n/a","units_field":null,"units_basis":"Committed to buying tens of thousands of Boston Dynamics robots; targeting up to 30,000 humanoids a year by 2028 and US factory deployment from 2028.","customers":["Itself"],"autonomy_share":"Not disclosed","grade":"piloted","grade_note":"Owns the robot maker, owns the factory, owns the data. Atlas is running repetitive component-sequencing work at the Georgia Metaplant, with complex assembly targeted for 2030. The Robot Metaplant Application Center opening in 2026 exists to turn factory data into training data.","sources":["https://www.therobotreport.com/hyundai-purchase-tens-of-thousands-boston-dynamics-robots/","https://www.cnbc.com/2026/01/06/hyundai-motor-group-plans-to-deploy-humanoid-robots-at-us-factory-from-2028.html","https://www.bloomberg.com/news/articles/2026-01-05/hyundai-unveils-new-humanoid-robot-to-work-in-its-car-factories"]},{"id":"intuitive","name":"Intuitive Surgical","group":"profitable","region":"United States","layers":[11],"form_factor":"Purpose-built (da Vinci, Ion)","brain":"Teleoperated by a surgeon","total_raised_usd_m":null,"valuation_usd_m":null,"revenue_note":"Q1 2026 revenue $2.77B, up 23%. Q2 2026 revenue $2.89B, up 19%. Non-GAAP gross margin guided to 68-69%.","units_field":468,"units_basis":"468 da Vinci systems placed in Q2 2026 alone, of which 246 were da Vinci 5, against 395 and 180 a year earlier.","customers":["Hospital systems worldwide"],"autonomy_share":"Zero. The surgeon is in the loop for every motion.","grade":"shipped","grade_note":"The most profitable robotics company in the world, and it is fully teleoperated. It books more revenue in one quarter than the entire Western humanoid sector has ever earned. da Vinci procedure volume grew about 15-16% and Ion about 36-39%. Guidance for 2026 procedure growth is 13-15%, down from 18% in 2025 — the one soft edge.","sources":["https://www.sec.gov/Archives/edgar/data/0001035267/000103526726000029/q126ex-991earningsrelease.htm","https://www.sec.gov/Archives/edgar/data/0001035267/000103526726000047/q226ex-991earningsrelease.htm","https://www.sec.gov/Archives/edgar/data/0001035267/000103526726000058/isrg-20260630.htm"]},{"id":"symbotic","name":"Symbotic","group":"profitable","region":"United States","layers":[11],"form_factor":"Purpose-built (case and each handling)","brain":"In-house fleet software","total_raised_usd_m":null,"valuation_usd_m":null,"revenue_note":"Q3 FY2026 guidance of $700-720M revenue and $80-85M adjusted EBITDA.","units_field":null,"units_basis":"Systems operational at Walmart, C&S Wholesale Grocers and others; deploying into Exol, its warehouse-as-a-service joint venture.","customers":["Walmart","C&S Wholesale Grocers","Exol (formerly GreenBox)"],"autonomy_share":"High, within a structured environment","grade":"shipped","grade_note":"Roughly $22.7B of backlog as of 28 March 2026, the vast majority from Walmart and Exol. Acquiring Walmart's Advanced Systems and Robotics business. A single quarter's guided revenue exceeds what most humanoid companies have raised.","sources":["https://ir.symbotic.com/news-releases/news-release-details/symbotic-reports-second-quarter-fiscal-year-2026-results","https://www.sec.gov/Archives/edgar/data/0001837240/000183724026000024/sym-20260328.htm","https://ir.symbotic.com/news-releases/news-release-details/symbotic-acquire-walmarts-advanced-systems-and-robotics-business"]},{"id":"jnj-ottava","name":"Johnson & Johnson (Ottava)","group":"profitable","region":"United States","layers":[11],"form_factor":"Purpose-built surgical","brain":"Teleoperated by a surgeon","total_raised_usd_m":null,"valuation_usd_m":null,"revenue_note":"Pre-revenue for Ottava","units_field":null,"units_basis":"Clinical study complete; results presented at ASMBS 2026.","customers":[],"autonomy_share":"Zero","grade":"demonstrated","grade_note":"Filed for De Novo classification covering upper-abdomen general surgery including gastric bypass, sleeve, small bowel resection and hiatal hernia repair. Previously delayed by two years. A reminder of what a regulated deployment timeline actually looks like next to humanoid pilots announced and converted within a year.","sources":["https://www.therobotreport.com/johnson-johnson-completes-clinical-study-ottava-robotic-surgical-system/","https://www.therobotreport.com/jj-delaying-ottava-surgical-robot-by-2-years/"]},{"id":"medtronic-hugo","name":"Medtronic (Hugo)","group":"profitable","region":"United States / Ireland","layers":[11],"form_factor":"Purpose-built surgical","brain":"Teleoperated by a surgeon","total_raised_usd_m":null,"valuation_usd_m":null,"revenue_note":"Commercial outside the US; pursuing US indications.","units_field":null,"units_basis":"Seeking US urological indications from the FDA.","customers":["Hospital systems outside the US"],"autonomy_share":"Zero","grade":"piloted","grade_note":"The closest credible challenger to Intuitive, and further ahead than J&J.","sources":["https://www.therobotreport.com/10-surgical-robotics-companies-follow-2025/"]}]</script>
+<script id="rounds-data" type="application/json">[{"company":"Figure AI","month":"2025-09","date":"2025-09-16","amount":">$1B","amount_usd_m":1000,"round":"Series C","valuation":"$39B post-money","valuation_usd_m":39000,"segment":"Humanoid OEM","country":"United States","region":"North America","status":"closed","in_scope":true,"investors":["Undisclosed lead","existing investors"],"note":"The highest valuation in the sector, set with no public unit count or deployment metrics."},{"company":"Physical Intelligence","month":"2025-11","date":"2025-11-20","amount":"$600M","amount_usd_m":600,"round":"Growth","valuation":"$5.6B","valuation_usd_m":5600,"segment":"Robot foundation model","country":"United States","region":"North America","status":"closed","in_scope":true,"investors":["CapitalG (lead)","Lux Capital","Thrive Capital","Jeff Bezos"],"note":"Followed a $400M round at $2B. Alphabet's growth fund led."},{"company":"Skild AI","month":"2026-01","date":"2026-01-14","amount":"$1.4B","amount_usd_m":1400,"round":"Series C","valuation":">$14B","valuation_usd_m":14000,"segment":"Robot foundation model","country":"United States","region":"North America","status":"closed","in_scope":true,"investors":["SoftBank Group (lead)","NVentures","Macquarie Capital","Bezos Expeditions","Disruptive","1789 Capital","Samsung","LG Technology Ventures","Schneider Electric","CommonSpirit Health","Salesforce Ventures"],"note":"Roughly a 3x valuation step in seven months, from a $135M Series B at $4.5B. Skild has disclosed about $30M of revenue."},{"company":"Apptronik","month":"2026-02","date":"2026-02-11","amount":"$520M","amount_usd_m":520,"round":"Series A extension","valuation":"$5B (CNBC) / >$5.5B (Bloomberg)","valuation_usd_m":5000,"segment":"Humanoid OEM","country":"United States","region":"North America","status":"closed","in_scope":true,"investors":["B Capital (co-lead)","Google (co-lead)","Mercedes-Benz","PEAK6","AT&T Ventures","John Deere","Qatar Investment Authority"],"note":"Brought the Series A to $935M in total. Two tier-1 outlets published different valuations the same day; the lower is used here and the conflict is logged."},{"company":"Saronic","month":"2026-03","date":"2026-03-01","amount":"$1.75B","amount_usd_m":1750,"round":"Series D","valuation":"$9.25B","valuation_usd_m":9250,"segment":"Autonomous sea vessels","country":"United States","region":"North America","status":"closed","in_scope":false,"investors":["Undisclosed"],"note":"Out of this report's scope, but the single largest robotics round of 2026 and a large share of the headline robotics total. Included so the totals reconcile with Crunchbase's wider category."},{"company":"Physical Intelligence","month":"2026-03","date":"2026-03-27","amount":"~$1B (reported)","amount_usd_m":null,"round":"Growth","valuation":">$11B (reported)","valuation_usd_m":null,"segment":"Robot foundation model","country":"United States","region":"North America","status":"in-talks","in_scope":true,"investors":["Undisclosed"],"note":"Reported by Bloomberg and TechCrunch as under negotiation in March 2026 and still not confirmed closed as of 7 August. A July report describing the same target is the same round, not a second one. Excluded from totals."},{"company":"Neura Robotics","month":"2026-06","date":"2026-06-10","amount":"up to $1.4B","amount_usd_m":1400,"round":"Series C","valuation":"~$7B","valuation_usd_m":7000,"segment":"Cognitive robots and humanoid","country":"Germany","region":"Europe","status":"closed","in_scope":true,"investors":["Tether","Qualcomm","Amazon","NVIDIA","Bosch","Schaeffler","European Investment Bank"],"note":"Europe's largest physical-AI round. The investor list spans a crypto treasury, US chipmakers, German industrials and a public development bank."},{"company":"Shihang Intelligent","month":"2026-06","date":"2026-06-01","amount":"$1B","amount_usd_m":1000,"round":"Series A","valuation":null,"valuation_usd_m":null,"segment":"Embodied AI","country":"China","region":"Asia","status":"closed","in_scope":true,"investors":["Undisclosed"],"note":"A billion-dollar Series A in Beijing, and a reminder that Chinese physical-AI capital is not only state-directed."},{"company":"Agility Robotics","month":"2026-06","date":"2026-06-24","amount":">$620M","amount_usd_m":620,"round":"SPAC (Churchill Capital Corp XI)","valuation":"~$2.5B","valuation_usd_m":2500,"segment":"Humanoid OEM","country":"United States","region":"North America","status":"pending","in_scope":true,"investors":["Churchill Capital Corp XI","~$200M PIPE from new and existing institutional investors"],"note":"Ticker AGLT on close. The lowest valuation of any leading Western humanoid company and the strongest deployment evidence — nine sites, four named customers, 65,000 operating hours."},{"company":"Unitree Robotics","month":"2026-08","date":"2026-08-06","amount":"~$904M","amount_usd_m":904,"round":"IPO (Shanghai STAR Market)","valuation":"~$9.04B","valuation_usd_m":9040,"segment":"Humanoid and quadruped OEM","country":"China","region":"Asia","status":"closed","in_scope":true,"investors":["Public markets","DeepSeek (strategic)"],"note":"Priced at CNY 150.8 a share for 10% of enlarged share capital. The first embodied-AI listing on China's A-share market, nine days after the FCC barred new Chinese mobile robots from the United States."}]</script>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- Theme ---------- */
+  var btn = document.getElementById("themeToggle");
+  var label = document.getElementById("themeLabel");
+  var root = document.documentElement;
+  var KEY = "robotics-theme";
+
+  function systemTheme() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function currentTheme() {
+    return root.getAttribute("data-theme") || systemTheme();
+  }
+  function paintButton() {
+    if (label) { label.textContent = currentTheme() === "dark" ? "Dark" : "Light"; }
+  }
+  try {
+    var stored = window.localStorage.getItem(KEY);
+    if (stored === "dark" || stored === "light") { root.setAttribute("data-theme", stored); }
+  } catch (e) { /* storage unavailable */ }
+  paintButton();
+  if (btn) {
+    btn.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { window.localStorage.setItem(KEY, next); } catch (e) { /* ignore */ }
+      paintButton();
+    });
+  }
+
+  /* ---------- Tabs ---------- */
+  var panels = Array.prototype.slice.call(document.querySelectorAll("main section"));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs a[role="tab"]'));
+  var ids = panels.map(function (s) { return s.id; });
+
+  function activate(id, scroll) {
+    if (ids.indexOf(id) === -1) { id = ids[0]; }
+    panels.forEach(function (s) { s.classList.toggle("active", s.id === id); });
+    tabs.forEach(function (a) {
+      a.setAttribute("aria-selected", a.getAttribute("href") === "#" + id ? "true" : "false");
+    });
+    if (scroll) { window.scrollTo({ top: 0, behavior: "auto" }); }
+  }
+  tabs.forEach(function (a) {
+    a.addEventListener("click", function () {
+      activate(a.getAttribute("href").slice(1), true);
+    });
+  });
+  window.addEventListener("hashchange", function () {
+    activate(window.location.hash.slice(1), true);
+  });
+  activate(window.location.hash.slice(1) || ids[0], false);
+
+  /* ---------- Data ---------- */
+  function readJSON(id) {
+    var el = document.getElementById(id);
+    if (!el || !el.textContent.trim()) { return []; }
+    try { return JSON.parse(el.textContent); } catch (e) { return []; }
+  }
+  var companies = readJSON("companies-data");
+  var rounds = readJSON("rounds-data");
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+  function money(m) {
+    if (m == null) { return "&mdash;"; }
+    return m >= 1000 ? "$" + (m / 1000).toFixed(m % 1000 === 0 ? 0 : 1) + "B" : "$" + m + "M";
+  }
+  function host(u) {
+    try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return "source"; }
+  }
+
+  /* ---------- Atlas ---------- */
+  var GROUPS = [
+    ["us-humanoid", "United States — the humanoid OEMs", "Bodies · the valuations · the thinnest disclosure"],
+    ["us-brain", "United States — the brain labs", "Models, not machines · software margins"],
+    ["bigtech", "The platforms", "Compute, simulators, models — and the largest fleet on earth"],
+    ["china", "China — the shipping industry", "Units out the door · and the market that just closed"],
+    ["europe-asia", "Europe, Japan & Korea", "Industrial incumbency · captive demand · sovereignty"],
+    ["profitable", "The robot industry that makes money", "Purpose-built · structured environments · human in the loop"]
+  ];
+
+  var mount = document.getElementById("atlas-mount");
+  if (mount && companies.length) {
+    var html = "";
+    GROUPS.forEach(function (g) {
+      var inGroup = companies.filter(function (c) { return c.group === g[0]; });
+      if (!inGroup.length) { return; }
+      html += '<div class="group-h"><h3>' + esc(g[1]) + '</h3><span class="meta">' + esc(g[2]) + "</span></div>";
+      inGroup.forEach(function (c) {
+        var stats = [];
+        function stat(k, v) { stats.push("<span>" + k + " <b>" + v + "</b></span>"); }
+        if (c.valuation_usd_m) { stat("Valuation", money(c.valuation_usd_m)); }
+        if (c.total_raised_usd_m) { stat("Raised", money(c.total_raised_usd_m)); }
+        if (c.units_field != null) { stat("Units", c.units_field.toLocaleString("en-US")); }
+        if (c.form_factor) { stat("Form", esc(c.form_factor)); }
+        if (c.brain) { stat("Brain", esc(c.brain)); }
+
+        html += '<div class="co">';
+        html += '<div class="co-top"><p class="co-name">' + esc(c.name) + " </p>";
+        html += '<span class="grade ' + esc(c.grade) + '">' + esc(c.grade) + "</span></div>";
+        html += '<div class="co-meta">' + esc(c.region) + "</div>";
+        if (stats.length) { html += '<div class="co-stats">' + stats.join("") + "</div>"; }
+        html += '<p class="co-note">' + esc(c.grade_note) + "</p>";
+        if (c.revenue_note && c.revenue_note !== "Not disclosed") {
+          html += '<p class="co-note" style="margin-top:8px"><b>Revenue.</b> ' + esc(c.revenue_note) + "</p>";
+        }
+        if (c.units_basis && c.units_basis !== "Not disclosed") {
+          html += '<p class="co-note" style="margin-top:8px"><b>Units.</b> ' + esc(c.units_basis) + "</p>";
+        }
+        if (c.sources && c.sources.length) {
+          html += '<div class="co-src">';
+          c.sources.forEach(function (s) {
+            html += '<a href="' + esc(s) + '" rel="noopener">' + esc(host(s)) + "</a>";
+          });
+          html += "</div>";
+        }
+        html += "</div>";
+      });
+    });
+    mount.innerHTML = html;
+  }
+
+  /* ---------- Ledger ---------- */
+  var ORDER = { shipped: 0, piloted: 1, demonstrated: 2, announced: 3 };
+  var ledgerMount = document.getElementById("ledger-mount");
+  var ledgerCount = document.getElementById("ledger-count");
+  var filter = "all";
+
+  function renderLedger() {
+    if (!ledgerMount) { return; }
+    var rows = companies
+      .filter(function (c) { return filter === "all" || c.grade === filter; })
+      .sort(function (a, b) {
+        var d = (ORDER[a.grade] || 9) - (ORDER[b.grade] || 9);
+        return d !== 0 ? d : a.name.localeCompare(b.name);
+      });
+    ledgerMount.innerHTML = rows.map(function (c) {
+      var units = c.units_field != null ? c.units_field.toLocaleString("en-US") : "Not disclosed";
+      var cust = c.customers && c.customers.length ? c.customers.join(", ") : "None named";
+      return "<tr>" +
+        "<td><b>" + esc(c.name) + "</b><br><span class=\"co-meta\">" + esc(c.region) + "</span></td>" +
+        '<td><span class="grade ' + esc(c.grade) + '">' + esc(c.grade) + "</span></td>" +
+        '<td class="num">' + esc(units) + "</td>" +
+        "<td>" + esc(cust) + "</td>" +
+        "<td>" + esc(c.autonomy_share || "Not disclosed") + "</td>" +
+        '<td class="num">' + money(c.valuation_usd_m) + "</td>" +
+        "</tr>";
+    }).join("");
+    if (ledgerCount) {
+      var shipped = companies.filter(function (c) { return c.grade === "shipped"; }).length;
+      ledgerCount.innerHTML = "Showing " + rows.length + " of " + companies.length +
+        " graded entries. " + shipped + " reach <b>Shipped</b>. Undisclosed is counted against a company, " +
+        "on the reasoning that those with good numbers publish them.";
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".ledger-ctl button"), function (b) {
+    b.addEventListener("click", function () {
+      filter = b.getAttribute("data-grade");
+      Array.prototype.forEach.call(document.querySelectorAll(".ledger-ctl button"), function (o) {
+        o.setAttribute("aria-pressed", o === b ? "true" : "false");
+      });
+      renderLedger();
+    });
+  });
+  renderLedger();
+
+  /* ---------- Rounds ---------- */
+  var roundsMount = document.getElementById("rounds-mount");
+  var roundsTotal = document.getElementById("rounds-total");
+  if (roundsMount && rounds.length) {
+    var sorted = rounds.slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    roundsMount.innerHTML = sorted.map(function (r) {
+      var dim = r.status === "in-talks" ? ' style="opacity:.62"' : "";
+      return "<tr" + dim + ">" +
+        '<td class="num">' + esc(r.date) + "</td>" +
+        "<td><b>" + esc(r.company) + "</b>" + (r.in_scope === false ? '<br><span class="co-meta">out of scope</span>' : "") + "</td>" +
+        "<td>" + esc(r.round) + "<br><span class=\"co-meta\">" + esc(r.segment) + " &middot; " + esc(r.country) + "</span></td>" +
+        '<td class="num">' + esc(r.amount) + "</td>" +
+        '<td class="num">' + esc(r.valuation || "—") + "</td>" +
+        "<td>" + esc(r.status) + "</td>" +
+        "</tr>";
+    }).join("");
+    if (roundsTotal) {
+      var closed = rounds.filter(function (r) { return r.status !== "in-talks"; });
+      var tot = closed.reduce(function (s, r) { return s + (r.amount_usd_m || 0); }, 0);
+      var scoped = closed.filter(function (r) { return r.in_scope; })
+        .reduce(function (s, r) { return s + (r.amount_usd_m || 0); }, 0);
+      roundsTotal.innerHTML = "Tracked: <b>$" + (tot / 1000).toFixed(2) + "B</b> across " + closed.length +
+        " completed or priced transactions, of which <b>$" + (scoped / 1000).toFixed(2) +
+        "B</b> is in this report's scope. Rounds reported as under negotiation are shown dimmed and excluded.";
+    }
+  }
+})();
+</script>
+</body>
+</html>
