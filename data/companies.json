@@ -18,7 +18,10 @@
       "name": "Figure AI",
       "group": "us-humanoid",
       "region": "United States",
-      "layers": [10, 8],
+      "layers": [
+        10,
+        8
+      ],
       "form_factor": "Humanoid",
       "brain": "In-house (Helix)",
       "total_raised_usd_m": 1754,
@@ -26,7 +29,9 @@
       "revenue_note": "Not disclosed",
       "units_field": null,
       "units_basis": "Not disclosed. BotQ line rated up to 12,000/year; stated goal 100,000 robots over four years.",
-      "customers": ["BMW Group"],
+      "customers": [
+        "BMW Group"
+      ],
       "autonomy_share": "Not disclosed",
       "grade": "piloted",
       "grade_note": "Figure 02 ran at BMW Spartanburg and Figure 03 is now deployed; BMW Leipzig moved from test deployments in Dec 2025 and April 2026 to a pilot phase from summer 2026. No unit count, no autonomy rate, and the CEO declined to answer BMW questions onstage in June 2025. The most valuable company in the sector on the thinnest public evidence.",
@@ -42,7 +47,11 @@
       "name": "Tesla (Optimus)",
       "group": "us-humanoid",
       "region": "United States",
-      "layers": [10, 8, 5],
+      "layers": [
+        10,
+        8,
+        5
+      ],
       "form_factor": "Humanoid",
       "brain": "In-house",
       "total_raised_usd_m": null,
@@ -66,7 +75,10 @@
       "name": "Agility Robotics",
       "group": "us-humanoid",
       "region": "United States",
-      "layers": [10, 11],
+      "layers": [
+        10,
+        11
+      ],
       "form_factor": "Humanoid (bipedal, Digit)",
       "brain": "In-house",
       "total_raised_usd_m": null,
@@ -74,7 +86,12 @@
       "revenue_note": "Undisclosed; SPAC filings are the first public financials.",
       "units_field": null,
       "units_basis": "Nine customer sites; more than 65,000 operating hours accumulated across them. Seven Digits going into Toyota Motor Manufacturing Canada after a year-long pilot.",
-      "customers": ["Schaeffler", "GXO Logistics", "Toyota Motor Manufacturing Canada", "Mercado Libre"],
+      "customers": [
+        "Schaeffler",
+        "GXO Logistics",
+        "Toyota Motor Manufacturing Canada",
+        "Mercado Libre"
+      ],
       "autonomy_share": "Not disclosed",
       "grade": "shipped",
       "grade_note": "The strongest evidence base of any Western humanoid company, and the only one whose numbers are going into a public filing. Nine named sites, four named customers, 65,000 hours, and a pilot that converted into a purchase agreement. Going public via Churchill Capital Corp XI at roughly $2.5B, ticker AGLT.",
@@ -89,7 +106,9 @@
       "name": "Apptronik",
       "group": "us-humanoid",
       "region": "United States",
-      "layers": [10],
+      "layers": [
+        10
+      ],
       "form_factor": "Humanoid (Apollo)",
       "brain": "Partner models (Google DeepMind)",
       "total_raised_usd_m": 935,
@@ -97,7 +116,10 @@
       "revenue_note": "Not disclosed",
       "units_field": null,
       "units_basis": "Not disclosed. GXO evaluation is still in a laboratory setting to tune the model before any distribution-centre deployment.",
-      "customers": ["Mercedes-Benz", "GXO Logistics"],
+      "customers": [
+        "Mercedes-Benz",
+        "GXO Logistics"
+      ],
       "autonomy_share": "Not disclosed",
       "grade": "piloted",
       "grade_note": "Apollo is the reference body for Gemini Robotics 1.5, which is real technical validation. But the GXO engagement is explicitly still in a lab, not a warehouse. Also launched Elevate Robotics for non-humanoid form factors — a hedge against its own thesis.",
@@ -113,7 +135,11 @@
       "name": "1X Technologies",
       "group": "us-humanoid",
       "region": "Norway / United States",
-      "layers": [10, 8, 6],
+      "layers": [
+        10,
+        8,
+        6
+      ],
       "form_factor": "Humanoid (NEO)",
       "brain": "In-house (Redwood, world model)",
       "total_raised_usd_m": null,
@@ -121,7 +147,9 @@
       "revenue_note": "$20,000 purchase or $499/month subscription. Pre-order count undisclosed.",
       "units_field": null,
       "units_basis": "First consumer deliveries due in 2026 from the Hayward, California line. Pre-order count not disclosed; company says it 'far exceeded' its goal.",
-      "customers": ["Consumer households (pre-order)"],
+      "customers": [
+        "Consumer households (pre-order)"
+      ],
       "autonomy_share": "Teleoperation is the product, not a fallback",
       "grade": "announced",
       "grade_note": "The most honest company in the sector about teleoperation and the most exposed by it: owners schedule a 1X teleoperator for chores NEO cannot do, and human operators look through the robot's eyes inside the home. Also signed a deal to put its 'home' humanoid into factories and warehouses — the opposite of its stated market.",
@@ -137,7 +165,9 @@
       "name": "Boston Dynamics",
       "group": "us-humanoid",
       "region": "United States (Hyundai)",
-      "layers": [10],
+      "layers": [
+        10
+      ],
       "form_factor": "Humanoid (Atlas), quadruped (Spot)",
       "brain": "Google DeepMind Gemini Robotics",
       "total_raised_usd_m": null,
@@ -145,7 +175,9 @@
       "revenue_note": "Spot and Stretch are commercial products; Atlas is not yet.",
       "units_field": null,
       "units_basis": "Hyundai has committed to buying 'tens of thousands' of robots. Atlas shown working at the Georgia Metaplant. Hyundai targets up to 30,000 humanoids a year by 2028 and US factory deployment from 2028.",
-      "customers": ["Hyundai Motor Group"],
+      "customers": [
+        "Hyundai Motor Group"
+      ],
       "autonomy_share": "Not disclosed",
       "grade": "demonstrated",
       "grade_note": "The strongest captive-demand story in the sector — an owner that is also the customer — but the dates are 2028 and 2030, not now. The Robot Metaplant Application Center opening in 2026 turns Hyundai factory data into Atlas training data, which is the vertically integrated data engine everyone else has to buy.",
@@ -161,7 +193,9 @@
       "name": "Physical Intelligence",
       "group": "us-brain",
       "region": "United States",
-      "layers": [8],
+      "layers": [
+        8
+      ],
       "form_factor": "Body-agnostic",
       "brain": "Own (π-series)",
       "total_raised_usd_m": 1000,
@@ -185,7 +219,9 @@
       "name": "Skild AI",
       "group": "us-brain",
       "region": "United States",
-      "layers": [8],
+      "layers": [
+        8
+      ],
       "form_factor": "Omni-bodied",
       "brain": "Own (Skild Brain)",
       "total_raised_usd_m": 1835,
@@ -193,7 +229,9 @@
       "revenue_note": "About $30M generated in a few months across security, warehouses and manufacturing — a rare disclosed revenue figure for a model company.",
       "units_field": null,
       "units_basis": "n/a — sells the model, not the body.",
-      "customers": ["Undisclosed security, warehouse and manufacturing operators"],
+      "customers": [
+        "Undisclosed security, warehouse and manufacturing operators"
+      ],
       "autonomy_share": "Not disclosed",
       "grade": "piloted",
       "grade_note": "The only robot-brain company with a public revenue number. Claims Skild Brain controls quadrupeds, humanoids, tabletop arms and mobile manipulators without prior knowledge of the body. Valuation tripled to more than $14B roughly seven months after a $135M Series B at $4.5B.",
@@ -208,7 +246,11 @@
       "name": "NVIDIA",
       "group": "bigtech",
       "region": "United States",
-      "layers": [5, 6, 8],
+      "layers": [
+        5,
+        6,
+        8
+      ],
       "form_factor": "Platform",
       "brain": "Isaac GR00T",
       "total_raised_usd_m": null,
@@ -216,7 +258,13 @@
       "revenue_note": "Robotics is a rounding error against data-centre revenue. The strategic position is not.",
       "units_field": null,
       "units_basis": "110 partners across robot brains, industrial automation and humanoids as of GTC 2026.",
-      "customers": ["Agility Robotics", "Neura Robotics", "Skild AI", "Unitree", "and ~110 others"],
+      "customers": [
+        "Agility Robotics",
+        "Neura Robotics",
+        "Skild AI",
+        "Unitree",
+        "and ~110 others"
+      ],
       "autonomy_share": "n/a",
       "grade": "shipped",
       "grade_note": "Sells the compute (Jetson Thor: Blackwell, 64GB, 40 to 70W), the simulator (Isaac, plus the Newton physics engine built with Google DeepMind and Disney Research and hosted by the Linux Foundation), and the model (GR00T N1.6, reasoning through Cosmos Reason). Wants to be the Android of generalist robotics. Selected Unitree to build its GR00T reference humanoid — a Chinese body for an American platform, weeks before the FCC banned new Chinese robots.",
@@ -232,7 +280,10 @@
       "name": "Google DeepMind",
       "group": "bigtech",
       "region": "United States / United Kingdom",
-      "layers": [8, 6],
+      "layers": [
+        8,
+        6
+      ],
       "form_factor": "Body-agnostic",
       "brain": "Gemini Robotics",
       "total_raised_usd_m": null,
@@ -240,7 +291,10 @@
       "revenue_note": "n/a",
       "units_field": null,
       "units_basis": "n/a",
-      "customers": ["Apptronik", "Boston Dynamics"],
+      "customers": [
+        "Apptronik",
+        "Boston Dynamics"
+      ],
       "autonomy_share": "n/a",
       "grade": "demonstrated",
       "grade_note": "Gemini Robotics 1.5 controls ALOHA, bi-arm Franka and Apptronik's Apollo with no robot-specific post-training, and transfers skills between embodiments zero-shot — the strongest published evidence that one brain can drive many bodies. Gemini Robotics-ER 1.5 reasons about the physical world and calls digital tools; an On-Device variant runs locally. ER 1.5 is in the Gemini API; 1.5 itself is limited to select partners.",
@@ -255,7 +309,10 @@
       "name": "Amazon Robotics",
       "group": "bigtech",
       "region": "United States",
-      "layers": [11, 10],
+      "layers": [
+        11,
+        10
+      ],
       "form_factor": "Purpose-built",
       "brain": "In-house",
       "total_raised_usd_m": null,
@@ -263,7 +320,9 @@
       "revenue_note": "Internal cost centre, not a product line.",
       "units_field": 1000000,
       "units_basis": "One millionth robot deployed; 75% of global deliveries are robot-assisted in some way.",
-      "customers": ["Itself"],
+      "customers": [
+        "Itself"
+      ],
       "autonomy_share": "Task-specific, high",
       "grade": "shipped",
       "grade_note": "By unit count, the largest robotics deployment in history, and none of it is humanoid. Vulcan, which can feel what it grips, expands to more US and German sites in 2026. Also the sector's most useful negative datapoint: Blue Jay, a multi-arm sortation robot launched in October 2025, was shut down inside four months.",
@@ -278,7 +337,9 @@
       "name": "Unitree Robotics",
       "group": "china",
       "region": "China",
-      "layers": [10],
+      "layers": [
+        10
+      ],
       "form_factor": "Humanoid and quadruped",
       "brain": "In-house",
       "total_raised_usd_m": 904,
@@ -286,7 +347,11 @@
       "revenue_note": "2025 revenue CNY 1.7B, more than quadrupled. Humanoids CNY 867.8M, now the largest line ahead of quadrupeds. US sales were 13.3% of revenue. Q1 2026 profits fell sharply.",
       "units_field": null,
       "units_basis": "Second-largest humanoid shipper globally in 2025 behind AgiBot. With AgiBot, projected at roughly 80% of Chinese shipments in 2026.",
-      "customers": ["Research institutions", "Consumer", "NVIDIA (GR00T reference humanoid)"],
+      "customers": [
+        "Research institutions",
+        "Consumer",
+        "NVIDIA (GR00T reference humanoid)"
+      ],
       "autonomy_share": "Not disclosed",
       "grade": "shipped",
       "grade_note": "Priced its Shanghai STAR Market IPO on 6 August 2026 at CNY 150.8 a share, valuing it around CNY 61B (about $9.04B) and raising roughly $904M — the first embodied-AI listing on China's A-share market, with DeepSeek among the strategic investors. Ten days earlier the FCC had barred new Chinese mobile robots from the US, citing a critical vulnerability in Unitree hardware. 13.3% of its revenue is the market that just closed.",
@@ -302,7 +367,10 @@
       "name": "AgiBot (Zhiyuan)",
       "group": "china",
       "region": "China",
-      "layers": [10, 8],
+      "layers": [
+        10,
+        8
+      ],
       "form_factor": "Humanoid and wheeled",
       "brain": "In-house (GO-1)",
       "total_raised_usd_m": null,
@@ -310,7 +378,10 @@
       "revenue_note": "Not disclosed",
       "units_field": 5168,
       "units_basis": "An estimated 5,168 robots shipped in 2025 — the largest humanoid shipper in the world. Separately: 10,000th unit produced in March 2026, 15,000th in July 2026. Produced is not shipped; both numbers are reported.",
-      "customers": ["Industrial and commercial operators in China", "US market entry"],
+      "customers": [
+        "Industrial and commercial operators in China",
+        "US market entry"
+      ],
       "autonomy_share": "Not disclosed",
       "grade": "shipped",
       "grade_note": "Shipped more humanoids in 2025 than any company in the world, and more than every US humanoid startup combined. Made its US debut having already shipped more than 5,100 units — into a market that has since been closed to it.",
@@ -326,7 +397,9 @@
       "name": "UBTech Robotics",
       "group": "china",
       "region": "China",
-      "layers": [10],
+      "layers": [
+        10
+      ],
       "form_factor": "Humanoid",
       "brain": "In-house",
       "total_raised_usd_m": null,
@@ -334,7 +407,10 @@
       "revenue_note": "U1 priced from CNY 119,800 (about $17,650) to CNY 990,000.",
       "units_field": null,
       "units_basis": "13,361 orders for the U1 consumer humanoid by 30 June, less than a month after pre-sales opened. First deliveries scheduled for 16 September 2026.",
-      "customers": ["Chinese consumers", "Industrial partners"],
+      "customers": [
+        "Chinese consumers",
+        "Industrial partners"
+      ],
       "autonomy_share": "Not disclosed",
       "grade": "announced",
       "grade_note": "The largest consumer humanoid order book yet disclosed anywhere, and a useful test of whether Chinese consumer demand is real: orders were taken in June, deliveries start in September. Orders are not deliveries and deliveries are not retention. Third-largest Chinese humanoid shipper in 2025.",
@@ -349,7 +425,9 @@
       "name": "NEURA Robotics",
       "group": "europe-asia",
       "region": "Germany",
-      "layers": [10],
+      "layers": [
+        10
+      ],
       "form_factor": "Cognitive cobots and humanoid",
       "brain": "In-house",
       "total_raised_usd_m": 1400,
@@ -357,7 +435,9 @@
       "revenue_note": "Not disclosed",
       "units_field": null,
       "units_basis": "Not disclosed",
-      "customers": ["European industrial partners"],
+      "customers": [
+        "European industrial partners"
+      ],
       "autonomy_share": "Not disclosed",
       "grade": "demonstrated",
       "grade_note": "Europe's largest physical-AI raise: a Series C of up to $1.4B at roughly $7B, backed simultaneously by Tether, Qualcomm, Amazon, Nvidia, Bosch, Schaeffler and the European Investment Bank. That investor list — crypto treasury, US chipmakers, German industrials and a public bank — is the clearest single picture of who is funding European sovereignty in robotics.",
@@ -371,7 +451,10 @@
       "name": "Hyundai Motor Group",
       "group": "europe-asia",
       "region": "South Korea",
-      "layers": [10, 11],
+      "layers": [
+        10,
+        11
+      ],
       "form_factor": "Humanoid (via Boston Dynamics)",
       "brain": "Google DeepMind",
       "total_raised_usd_m": null,
@@ -379,7 +462,9 @@
       "revenue_note": "n/a",
       "units_field": null,
       "units_basis": "Committed to buying tens of thousands of Boston Dynamics robots; targeting up to 30,000 humanoids a year by 2028 and US factory deployment from 2028.",
-      "customers": ["Itself"],
+      "customers": [
+        "Itself"
+      ],
       "autonomy_share": "Not disclosed",
       "grade": "piloted",
       "grade_note": "Owns the robot maker, owns the factory, owns the data. Atlas is running repetitive component-sequencing work at the Georgia Metaplant, with complex assembly targeted for 2030. The Robot Metaplant Application Center opening in 2026 exists to turn factory data into training data.",
@@ -394,7 +479,9 @@
       "name": "Intuitive Surgical",
       "group": "profitable",
       "region": "United States",
-      "layers": [11],
+      "layers": [
+        11
+      ],
       "form_factor": "Purpose-built (da Vinci, Ion)",
       "brain": "Teleoperated by a surgeon",
       "total_raised_usd_m": null,
@@ -402,7 +489,9 @@
       "revenue_note": "Q1 2026 revenue $2.77B, up 23%. Q2 2026 revenue $2.89B, up 19%. Non-GAAP gross margin guided to 68-69%.",
       "units_field": 468,
       "units_basis": "468 da Vinci systems placed in Q2 2026 alone, of which 246 were da Vinci 5, against 395 and 180 a year earlier.",
-      "customers": ["Hospital systems worldwide"],
+      "customers": [
+        "Hospital systems worldwide"
+      ],
       "autonomy_share": "Zero. The surgeon is in the loop for every motion.",
       "grade": "shipped",
       "grade_note": "The most profitable robotics company in the world, and it is fully teleoperated. It books more revenue in one quarter than the entire Western humanoid sector has ever earned. da Vinci procedure volume grew about 15-16% and Ion about 36-39%. Guidance for 2026 procedure growth is 13-15%, down from 18% in 2025 — the one soft edge.",
@@ -417,7 +506,9 @@
       "name": "Symbotic",
       "group": "profitable",
       "region": "United States",
-      "layers": [11],
+      "layers": [
+        11
+      ],
       "form_factor": "Purpose-built (case and each handling)",
       "brain": "In-house fleet software",
       "total_raised_usd_m": null,
@@ -425,7 +516,11 @@
       "revenue_note": "Q3 FY2026 guidance of $700-720M revenue and $80-85M adjusted EBITDA.",
       "units_field": null,
       "units_basis": "Systems operational at Walmart, C&S Wholesale Grocers and others; deploying into Exol, its warehouse-as-a-service joint venture.",
-      "customers": ["Walmart", "C&S Wholesale Grocers", "Exol (formerly GreenBox)"],
+      "customers": [
+        "Walmart",
+        "C&S Wholesale Grocers",
+        "Exol (formerly GreenBox)"
+      ],
       "autonomy_share": "High, within a structured environment",
       "grade": "shipped",
       "grade_note": "Roughly $22.7B of backlog as of 28 March 2026, the vast majority from Walmart and Exol. Acquiring Walmart's Advanced Systems and Robotics business. A single quarter's guided revenue exceeds what most humanoid companies have raised.",
@@ -440,7 +535,9 @@
       "name": "Johnson & Johnson (Ottava)",
       "group": "profitable",
       "region": "United States",
-      "layers": [11],
+      "layers": [
+        11
+      ],
       "form_factor": "Purpose-built surgical",
       "brain": "Teleoperated by a surgeon",
       "total_raised_usd_m": null,
@@ -462,7 +559,9 @@
       "name": "Medtronic (Hugo)",
       "group": "profitable",
       "region": "United States / Ireland",
-      "layers": [11],
+      "layers": [
+        11
+      ],
       "form_factor": "Purpose-built surgical",
       "brain": "Teleoperated by a surgeon",
       "total_raised_usd_m": null,
@@ -470,12 +569,39 @@
       "revenue_note": "Commercial outside the US; pursuing US indications.",
       "units_field": null,
       "units_basis": "Seeking US urological indications from the FDA.",
-      "customers": ["Hospital systems outside the US"],
+      "customers": [
+        "Hospital systems outside the US"
+      ],
       "autonomy_share": "Zero",
       "grade": "piloted",
       "grade_note": "The closest credible challenger to Intuitive, and further ahead than J&J.",
       "sources": [
         "https://www.therobotreport.com/10-surgical-robotics-companies-follow-2025/"
+      ]
+    },
+    {
+      "id": "mecka",
+      "name": "Mecka AI",
+      "group": "picks-and-shovels",
+      "region": "United States",
+      "layers": [
+        7
+      ],
+      "form_factor": "n/a — sells data, not robots",
+      "brain": "n/a",
+      "total_raised_usd_m": 60,
+      "valuation_usd_m": null,
+      "revenue_note": "Projects a $100M annual run rate on already-signed contracts. That is a projection, not realised revenue, and no customer is named.",
+      "units_field": null,
+      "units_basis": "n/a — sells training data, not machines.",
+      "customers": [],
+      "autonomy_share": "n/a",
+      "grade": "demonstrated",
+      "grade_note": "Collects human motion data from custom body sensors and iPhones and sells it to robotics teams, with roughly 40 staff and $60M raised across a $25M Series A and a $35M follow-on led by Framework Ventures. The $100M run-rate figure would make it one of the largest revenue claims in physical AI, but the CEO declined to name a single customer and declined to give a valuation. Against the five tests it passes essentially none. This is the line that separates it from Skild, which disclosed ~$30M generated rather than projected.",
+      "sources": [
+        "https://fortune.com/2026/06/01/mecka-ai-series-a-60-million-robotics-data-training/",
+        "https://www.finsmes.com/2026/06/mecka-ai-raises-60m-in-funding.html",
+        "https://theroboticsmedia.com/article/mecka-ai-60-million-series-a-framework-ventures-robotics-training-data"
       ]
     }
   ]
