@@ -105,6 +105,15 @@
   .sb-tab { color: var(--muted); white-space: nowrap; }
   .sb-tab:hover { color: var(--ink); }
   .sb-tab.active { color: var(--accent); font-weight: 600; }
+  .sb-group { display:flex; align-items:center; gap:0.4rem; }
+  .sb-glabel { font-size:9px; letter-spacing:0.16em; font-weight:600; padding-right:0.15rem; }
+  .sb-glabel.ai { color:#5ee7c4; }
+  .sb-glabel.ro { color:#6aa9df; }
+  .sb-sep { width:1px; height:16px; background:rgba(255,255,255,0.14); margin:0 0.5rem; flex:none; }
+  .sb-tab.ro.active { background:rgba(106,169,223,0.16); border-color:rgba(106,169,223,0.45); color:#6aa9df; }
+  .sb-tabs { overflow-x:auto; scrollbar-width:none; }
+  .sb-tabs::-webkit-scrollbar { display:none; }
+  @media (max-width: 900px) { .sb-sep { margin:0 0.35rem; } .suitebar { padding-right:0.6rem; } }
   @media (max-width: 640px) { .suitebar { padding: 0 16px; } .sb-date { display: none; } }
 
   /* ---------- Masthead ---------- */
@@ -359,13 +368,7 @@
 <div class="suitebar">
   <a class="sb-brand" href="https://vivekally.github.io/">AI Intelligence &middot; 2026</a>
   <span class="sb-date">Refreshed Aug 7</span>
-  <div class="sb-tabs">
-    <a class="sb-tab" href="https://vivekally.github.io/ai-stack-report/">01 Stack Landscape</a>
-    <a class="sb-tab" href="https://vivekally.github.io/ai-labs-briefing-2026/">02 Labs Briefing</a>
-    <a class="sb-tab" href="https://vivekally.github.io/ai-frontier-tracker-2026/">03 Frontier Board</a>
-    <a class="sb-tab active" href="https://vivekally.github.io/ai-robotics-report-2026/">04 Robotics</a>
-    <a class="sb-tab" href="https://vivekally.github.io/ai-robotics-stack-2026/">05 Robotics Stack</a>
-  </div>
+  <div class="sb-tabs"><div class="sb-group"><span class="sb-glabel ai">AI</span><a class="sb-tab" href="https://vivekally.github.io/ai-stack-report/">01 Stack Landscape</a><a class="sb-tab" href="https://vivekally.github.io/ai-labs-briefing-2026/">02 Labs Briefing</a><a class="sb-tab" href="https://vivekally.github.io/ai-frontier-tracker-2026/">03 Frontier Board</a></div><span class="sb-sep"></span><div class="sb-group"><span class="sb-glabel ro">ROBOTICS</span><a class="sb-tab ro active" href="https://vivekally.github.io/ai-robotics-report-2026/">01 Physical AI</a><a class="sb-tab ro" href="https://vivekally.github.io/ai-robotics-stack-2026/">02 Robotics Stack</a></div></div>
 </div>
 
 <header class="masthead">
